@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Psychology - Physical Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-card ul li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .image-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .video-container {
+            margin: 1.5rem 0;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .psychology-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .psychology-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .psychology-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .psychology-header i {
+            font-size: 1.5rem;
+        }
+
+        .psychology-header h3 {
+            margin: 0;
+        }
+
+        .psychology-content {
+            padding: 1.5rem;
+        }
+
+        .psychology-content h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="Physical-Education.html">Physical Education</a> > Sports Psychology
+        </div>
+        
+        <h1 class="page-title">Sports Psychology</h1>
+        
+        <div class="content-container">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Introduction to Sports Psychology</h2>
+                    <p>Sports psychology is the study of how psychological factors affect performance and how participation in sports affects psychological and physical health. It explores the mental aspects of sports performance, motivation, team dynamics, and the psychological benefits of physical activity.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/sportspsychology/800/400.jpg" alt="Sports Psychology">
+                        <p class="image-caption">An athlete focusing on mental preparation before competition</p>
+                    </div>
+                </div>
+                
+                <div class="psychology-card">
+                    <div class="psychology-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Mental Skills for Performance</h3>
+                    </div>
+                    <div class="psychology-content">
+                        <p>Developing mental skills is crucial for athletic performance and overall well-being:</p>
+                        
+                        <h4>Goal Setting</h4>
+                        <ul>
+                            <li>Set SMART goals: Specific, Measurable, Achievable, Relevant, Time-bound</li>
+                            <li>Create both short-term and long-term goals</li>
+                            <li>Focus on process goals (technique improvement) rather than just outcome goals</li>
+                            <li>Regularly review and adjust goals as needed</li>
+                        </ul>
+                        
+                        <h4>Visualization</h4>
+                        <ul>
+                            <li>Create mental images of successful performance</li>
+                            <li>Visualize the entire process, not just the outcome</li>
+                            <li>Use all senses to make the visualization more vivid</li>
+                            <li>Practice visualization regularly, not just before competition</li>
+                        </ul>
+                        
+                        <h4>Self-Talk</h4>
+                        <ul>
+                            <li>Develop positive, constructive internal dialogue</li>
+                            <li>Replace negative thoughts with positive affirmations</li>
+                            <li>Use cue words to trigger desired states or actions</li>
+                            <li>Practice self-talk during training and competition</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="psychology-card">
+                    <div class="psychology-header">
+                        <i class="fas fa-heart"></i>
+                        <h3>Motivation in Sports</h3>
+                    </div>
+                    <div class="psychology-content">
+                        <p>Motivation is the driving force behind athletic participation and performance:</p>
+                        
+                        <h4>Types of Motivation</h4>
+                        <ul>
+                            <li><strong>Intrinsic motivation:</strong> Participation for the inherent enjoyment and satisfaction</li>
+                            <li><strong>Extrinsic motivation:</strong> Participation for external rewards or recognition</li>
+                            <li><strong>Amotivation:</strong> Lack of intention to engage in the activity</li>
+                        </ul>
+                        
+                        <h4>Theories of Motivation</h4>
+                        <ul>
+                            <li><strong>Self-Determination Theory:</strong> Focuses on autonomy, competence, and relatedness</li>
+                            <li><strong>Goal Orientation Theory:</strong> Examines task vs. ego orientation</li>
+                            <li><strong>Expectancy-Value Theory:</strong> Considers expectation of success and value of success</li>
+                        </ul>
+                        
+                        <h4>Enhancing Motivation</h4>
+                        <ul>
+                            <li>Create autonomy-supportive environments</li>
+                            <li>Provide appropriate challenges that match skill level</li>
+                            <li>Offer meaningful feedback</li>
+                            <li>Foster positive relationships with coaches and teammates</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Managing Anxiety and Stress</h2>
+                    <p>Anxiety and stress can significantly impact athletic performance. Learning to manage these psychological responses is essential for optimal performance:</p>
+                    
+                    <h3>Understanding Anxiety</h3>
+                    <ul>
+                        <li>Cognitive anxiety: Negative thoughts and worries</li>
+                        <li>Somatic anxiety: Physical symptoms like increased heart rate, sweating</li>
+                        <li>State anxiety: Temporary feelings in specific situations</li>
+                        <li>Trait anxiety: General tendency to experience anxiety</li>
+                    </ul>
+                    
+                    <h3>Relaxation Techniques</h3>
+                    <ul>
+                        <li>Progressive muscle relaxation</li>
+                        <li>Deep breathing exercises</li>
+                        <li>Meditation and mindfulness</li>
+                        <li>Guided imagery</li>
+                    </ul>
+                    
+                    <h3>Energy Management</h3>
+                    <ul>
+                        <li>Recognize optimal arousal levels for your sport</li>
+                        <li>Use energizing techniques when under-aroused</li>
+                        <li>Apply relaxation methods when over-aroused</li>
+                        <li>Develop pre-performance routines to regulate energy</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <h4>Performance Tip</h4>
+                        <p>Reframe anxiety as excitement. Both emotions have similar physiological responses, but interpreting them as excitement rather than threat can improve performance.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Team Dynamics</h2>
+                    <p>Effective team dynamics are crucial for success in team sports. Sports psychology examines how teams function and how to improve team cohesion:</p>
+                    
+                    <h3>Team Cohesion</h3>
+                    <ul>
+                        <li>Task cohesion: Shared commitment to achieving team goals</li>
+                        <li>Social cohesion: Personal relationships and attraction among team members</li>
+                        <li>Factors affecting cohesion: leadership, communication, shared goals, team satisfaction</li>
+                    </ul>
+                    
+                    <h3>Communication</h3>
+                    <ul>
+                        <li>Clear, open, and honest communication</li>
+                        <li>Active listening among team members</li>
+                        <li>Constructive feedback and conflict resolution</li>
+                        <li>Establishing team norms and expectations</li>
+                    </ul>
+                    
+                    <h3>Leadership</h3>
+                    <ul>
+                        <li>Transformational leadership: Inspiring and motivating team members</li>
+                        <li>Transactional leadership: Rewarding and punishing based on performance</li>
+                        <li>Distributed leadership: Sharing leadership responsibilities</li>
+                        <li>Emergent leadership: Natural leaders who arise within the team</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Team Dynamics in Sports" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Focus and Concentration</h2>
+                    <p>Focus and concentration are essential mental skills for athletic performance:</p>
+                    
+                    <h3>Types of Attention</h3>
+                    <ul>
+                        <li>Broad attention: Awareness of the entire environment</li>
+                        <li>Narrow attention: Focus on specific cues or tasks</li>
+                        <li>Internal attention: Focus on thoughts and feelings</li>
+                        <li>External attention: Focus on environmental cues</li>
+                    </ul>
+                    
+                    <h3>Improving Focus</h3>
+                    <ul>
+                        <li>Identify relevant cues for your sport</li>
+                        <li>Practice selective attention during training</li>
+                        <li>Use cue words to redirect attention</li>
+                        <li>Develop pre-performance routines that include focus triggers</li>
+                    </ul>
+                    
+                    <h3>Managing Distractions</h3>
+                    <ul>
+                        <li>Recognize common distractions in your sport</li>
+                        <li>Develop strategies to refocus quickly</li>
+                        <li>Practice mindfulness to improve attention control</li>
+                        <li>Create mental "off-switches" for non-sport thoughts</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Confidence Building</h2>
+                    <p>Confidence is a key psychological factor that influences performance:</p>
+                    
+                    <h3>Sources of Confidence</h3>
+                    <ul>
+                        <li>Mastery experiences: Past successes and accomplishments</li>
+                        <li>Vicarious experiences: Observing others succeed</li>
+                        <li>Verbal persuasion: Encouragement from others</li>
+                        <li>Physiological states: Interpreting physical responses positively</li>
+                    </ul>
+                    
+                    <h3>Building Confidence</h3>
+                    <ul>
+                        <li>Set and achieve challenging but realistic goals</li>
+                        <li>Focus on preparation and process</li>
+                        <li>Use positive self-talk and affirmations</li>
+                        <li>Visualize successful performances</li>
+                        <li>Maintain a performance log to track progress</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Common Mental Challenges</h3>
+                    <ul>
+                        <li>Performance anxiety</li>
+                        <li>Loss of motivation</li>
+                        <li>Burnout</li>
+                        <li>Slumps in performance</li>
+                        <li>Difficulty concentrating</li>
+                        <li>Fear of failure</li>
+                        <li>Perfectionism</li>
+                        <li>Team conflicts</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Psychological Benefits of Sports</h3>
+                    <ul>
+                        <li>Improved mood</li>
+                        <li>Reduced stress</li>
+                        <li>Enhanced self-esteem</li>
+                        <li>Better social skills</li>
+                        <li>Increased resilience</li>
+                        <li>Improved cognitive function</li>
+                        <li>Better sleep quality</li>
+                        <li>Greater life satisfaction</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Famous Sports Psychologists</h3>
+                    <ul>
+                        <li>Terry Orlick</li>
+                        <li>Robert Nideffer</li>
+                        <li>Albert Ellis</li>
+                        <li>Martin Seligman</li>
+                        <li>Carol Dweck</li>
+                        <li>Albert Bandura</li>
+                        <li>John Bowlby</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

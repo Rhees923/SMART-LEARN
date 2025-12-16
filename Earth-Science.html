@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Science - Explore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #16a085;
+            --secondary-color: #138d75;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+            --accent-color: #e74c3c;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #16a085;
+            --secondary-color: #138d75;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 300px;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+        }
+
+        .tabs-container {
+            margin-bottom: 3rem;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .concept-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .concept-header {
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-content {
+            padding: 1.5rem;
+        }
+
+        .concept-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-description {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .learn-more {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .learn-more:hover {
+            color: var(--secondary-color);
+        }
+
+        .interactive-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .quiz-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 0.8rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(22, 160, 133, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--accent-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid #2ecc71;
+        }
+
+        .quiz-feedback.incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .quiz-button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-image {
+            height: 150px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .resource-content {
+            padding: 1.5rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-description {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .experiment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .experiment-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .experiment-image {
+            height: 180px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .experiment-content {
+            padding: 1.5rem;
+        }
+
+        .experiment-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .experiment-description {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .experiment-steps {
+            margin-top: 1rem;
+        }
+
+        .experiment-steps h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-steps ol {
+            padding-left: 1.5rem;
+        }
+
+        .experiment-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        .earth-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .earth-model {
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .earth-globe {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(to bottom, #3498db 0%, #3498db 70%, #16a085 70%, #16a085 100%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .earth-layer {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .earth-layer-1 {
+            width: 220px;
+            height: 220px;
+            top: -10px;
+            left: -10px;
+        }
+
+        .earth-layer-2 {
+            width: 240px;
+            height: 240px;
+            top: -20px;
+            left: -20px;
+        }
+
+        .earth-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-button {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .control-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .rock-cycle-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .rock-cycle-model {
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rock-type {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        .igneous {
+            background-color: #e74c3c;
+            top: 20px;
+            left: 50px;
+        }
+
+        .sedimentary {
+            background-color: #3498db;
+            bottom: 20px;
+            left: 50px;
+        }
+
+        .metamorphic {
+            background-color: #f39c12;
+            top: 90px;
+            right: 50px;
+        }
+
+        .magma {
+            background-color: #e67e22;
+            bottom: 90px;
+            right: 50px;
+        }
+
+        .rock-arrow {
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background-color: var(--text-color);
+        }
+
+        .rock-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid var(--text-color);
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow-1 {
+            top: 80px;
+            left: 170px;
+            transform: rotate(45deg);
+        }
+
+        .arrow-2 {
+            top: 170px;
+            left: 110px;
+            transform: rotate(-45deg);
+        }
+
+        .arrow-3 {
+            top: 150px;
+            right: 170px;
+            transform: rotate(135deg);
+        }
+
+        .arrow-4 {
+            top: 110px;
+            right: 110px;
+            transform: rotate(-135deg);
+        }
+
+        .weather-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .weather-model {
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weather-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .weather-option {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .weather-option:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .sun {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #f39c12;
+            border-radius: 50%;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .cloud {
+            position: absolute;
+            width: 100px;
+            height: 40px;
+            background-color: #ecf0f1;
+            border-radius: 20px;
+            top: 60px;
+            left: 50px;
+        }
+
+        .cloud::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ecf0f1;
+            border-radius: 50%;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background-color: #ecf0f1;
+            border-radius: 50%;
+            top: -15px;
+            right: 10px;
+        }
+
+        .rain {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background-color: #3498db;
+            top: 100px;
+            animation: fall 1s linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(200px); }
+        }
+
+        .rain-1 { left: 60px; animation-delay: 0.1s; }
+        .rain-2 { left: 80px; animation-delay: 0.3s; }
+        .rain-3 { left: 100px; animation-delay: 0.5s; }
+        .rain-4 { left: 120px; animation-delay: 0.7s; }
+
+        .snow {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            top: 100px;
+            animation: fall 2s linear infinite;
+        }
+
+        .snow-1 { left: 60px; animation-delay: 0.1s; }
+        .snow-2 { left: 80px; animation-delay: 0.5s; }
+        .snow-3 { left: 100px; animation-delay: 0.3s; }
+        .snow-4 { left: 120px; animation-delay: 0.7s; }
+
+        .lightning {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background-color: #f1c40f;
+            top: 60px;
+            left: 90px;
+            transform: rotate(10deg);
+            animation: flash 3s infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            10%, 11% { opacity: 1; }
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .experiment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Earth Science</h1>
+                <p class="hero-description">Earth science is the study of the Earth and its neighbors in space. It includes the study of the solid Earth, its waters, and the air that surrounds it. It also includes the study of the Earth's place in the solar system, the galaxy, and the universe.</p>
+                <a href="Science.html" class="control-button">Back to Science</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-globe"></i>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="concepts">Key Concepts</button>
+                <button class="tab-button" data-tab="earth">Earth Structure</button>
+                <button class="tab-button" data-tab="rocks">Rock Cycle</button>
+                <button class="tab-button" data-tab="weather">Weather & Climate</button>
+                <button class="tab-button" data-tab="oceans">Oceans</button>
+                <button class="tab-button" data-tab="experiments">Experiments</button>
+                <button class="tab-button" data-tab="quiz">Quiz</button>
+                <button class="tab-button" data-tab="resources">Resources</button>
+            </div>
+
+            <div class="tab-content active" id="concepts">
+                <div class="concept-cards">
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-mountain"></i>
+                            <h3 class="concept-title">Geology</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Geology is the study of the Earth, the materials of which it is made, the structure of those materials, and the processes acting upon them.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-cloud-sun"></i>
+                            <h3 class="concept-title">Meteorology</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Meteorology is the scientific study of the atmosphere that focuses on weather processes and forecasting.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-water"></i>
+                            <h3 class="concept-title">Oceanography</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Oceanography is the study of the physical and biological aspects of the ocean, including water movements, chemical properties, and marine life.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-satellite"></i>
+                            <h3 class="concept-title">Astronomy</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Astronomy is the study of celestial objects, space, and the universe as a whole, including their formation, evolution, and physical properties.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-leaf"></i>
+                            <h3 class="concept-title">Environmental Science</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Environmental science is an interdisciplinary field that integrates physical, biological, and information sciences to study the environment and solve environmental problems.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-globe-americas"></i>
+                            <h3 class="concept-title">Plate Tectonics</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Plate tectonics is the theory that Earth's outer shell is divided into several plates that glide over the mantle, the rocky inner layer above the core.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="earth">
+                <h2 class="section-title">Interactive Earth Model</h2>
+                <div class="earth-container">
+                    <div class="earth-model">
+                        <div class="earth-globe">
+                            <div class="earth-layer earth-layer-1"></div>
+                            <div class="earth-layer earth-layer-2"></div>
+                        </div>
+                    </div>
+                    <div class="earth-controls">
+                        <button class="control-button">Show Layers</button>
+                        <button class="control-button">Show Plates</button>
+                        <button class="control-button">Show Atmosphere</button>
+                    </div>
+                    <p>The Earth consists of several layers: the inner core, outer core, mantle, and crust. The crust is divided into tectonic plates that move and interact, causing earthquakes, volcanic activity, and mountain formation.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="rocks">
+                <h2 class="section-title">Rock Cycle</h2>
+                <div class="rock-cycle-container">
+                    <div class="rock-cycle-model">
+                        <div class="rock-type igneous">Igneous</div>
+                        <div class="rock-type sedimentary">Sedimentary</div>
+                        <div class="rock-type metamorphic">Metamorphic</div>
+                        <div class="rock-type magma">Magma</div>
+                        <div class="rock-arrow arrow-1"></div>
+                        <div class="rock-arrow arrow-2"></div>
+                        <div class="rock-arrow arrow-3"></div>
+                        <div class="rock-arrow arrow-4"></div>
+                    </div>
+                    <p>The rock cycle is a model that describes the formation, breakdown, and reformation of a rock as a result of sedimentary, igneous, and metamorphic processes. All rocks are made up of minerals.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="weather">
+                <h2 class="section-title">Weather Patterns</h2>
+                <div class="weather-container">
+                    <div class="weather-model" id="weather-model">
+                        <div class="sun">☀</div>
+                        <div class="cloud"></div>
+                        <div class="rain rain-1"></div>
+                        <div class="rain rain-2"></div>
+                        <div class="rain rain-3"></div>
+                        <div class="rain rain-4"></div>
+                    </div>
+                    <div class="weather-controls">
+                        <button class="weather-option" data-weather="sunny">Sunny</button>
+                        <button class="weather-option" data-weather="rainy">Rainy</button>
+                        <button class="weather-option" data-weather="snowy">Snowy</button>
+                        <button class="weather-option" data-weather="stormy">Stormy</button>
+                    </div>
+                    <p>Weather refers to the state of the atmosphere with respect to temperature, cloudiness, rainfall, wind, and other conditions. Climate is the weather of a place averaged over a long period of time.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="oceans">
+                <h2 class="section-title">Ocean Systems</h2>
+                <div class="concept-cards">
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-water"></i>
+                            <h3 class="concept-title">Ocean Currents</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Ocean currents are continuous, directed movements of seawater generated by forces acting upon this mean flow, such as breaking waves, wind, Coriolis effect, and temperature and salinity differences.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-fish"></i>
+                            <h3 class="concept-title">Marine Ecosystems</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Marine ecosystems are among the largest of Earth's aquatic ecosystems and include oceans, intertidal zones, estuaries, and coral reefs.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-temperature-low"></i>
+                            <h3 class="concept-title">Ocean Chemistry</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Ocean chemistry involves the study of the chemistry of marine environments including aspects of inorganic, organic, physical, and biochemical processes.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="experiments">
+                <h2 class="section-title">Earth Science Experiments You Can Try</h2>
+                <div class="experiment-container">
+                    <div class="experiment-card">
+                        <div class="experiment-image">
+                            <i class="fas fa-volcano"></i>
+                        </div>
+                        <div class="experiment-content">
+                            <h3 class="experiment-title">Build a Volcano</h3>
+                            <p class="experiment-description">Create a model volcano that erupts using simple household materials.</p>
+                            <div class="experiment-steps">
+                                <h4>Steps:</h4>
+                                <ol>
+                                    <li>Shape clay or playdough around a small bottle to form a volcano</li>
+                                    <li>Add 2 tablespoons of baking soda to the bottle</li>
+                                    <li>Add a few drops of red food coloring and dish soap</li>
+                                    <li>Pour in vinegar to trigger the eruption</li>
+                                    <li>Observe the chemical reaction that mimics a volcanic eruption</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="experiment-card">
+                        <div class="experiment-image">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="experiment-content">
+                            <h3 class="experiment-title">Water Cycle in a Bag</h3>
+                            <p class="experiment-description">Create a mini water cycle to demonstrate evaporation, condensation, and precipitation.</p>
+                            <div class="experiment-steps">
+                                <h4>Steps:</h4>
+                                <ol>
+                                    <li>Fill a resealable plastic bag with a small amount of water</li>
+                                    <li>Add a few drops of blue food coloring to the water</li>
+                                    <li>Seal the bag and tape it to a sunny window</li>
+                                    <li>Observe as water evaporates, condenses on the bag, and "rains" back down</li>
+                                    <li>This demonstrates the three main stages of the water cycle</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="quiz">
+                <h2 class="section-title">Test Your Earth Science Knowledge</h2>
+                <div class="quiz-container">
+                    <div class="quiz-question">What is the outermost layer of the Earth called?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-answer="false">Core</div>
+                        <div class="quiz-option" data-answer="true">Crust</div>
+                        <div class="quiz-option" data-answer="false">Mantle</div>
+                        <div class="quiz-option" data-answer="false">Atmosphere</div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback1">
+                        <p>Correct! The crust is the outermost solid shell of a rocky planet, which is chemically distinct from the underlying mantle.</p>
+                    </div>
+                    <button class="quiz-button" id="check1">Check Answer</button>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Which type of rock is formed from cooled magma or lava?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-answer="false">Sedimentary</div>
+                        <div class="quiz-option" data-answer="true">Igneous</div>
+                        <div class="quiz-option" data-answer="false">Metamorphic</div>
+                        <div class="quiz-option" data-answer="false">Sedimentary</div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback2">
+                        <p>Correct! Igneous rock is formed through the cooling and solidification of magma or lava.</p>
+                    </div>
+                    <button class="quiz-button" id="check2">Check Answer</button>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">What causes the change of seasons on Earth?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-answer="false">Earth's distance from the Sun</div>
+                        <div class="quiz-option" data-answer="true">Earth's tilt on its axis</div>
+                        <div class="quiz-option" data-answer="false">The Moon's gravitational pull</div>
+                        <div class="quiz-option" data-answer="false">Changes in the Sun's energy output</div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback3">
+                        <p>Correct! The seasons are caused by the tilt of Earth's axis of rotation relative to its orbital plane around the Sun.</p>
+                    </div>
+                    <button class="quiz-button" id="check3">Check Answer</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="resources">
+                <h2 class="section-title">Additional Learning Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Earth Science Fundamentals</h3>
+                            <p class="resource-description">A comprehensive guide to basic earth science concepts and principles.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Earth Science Documentaries</h3>
+                            <p class="resource-description">Explore the Earth through stunning visual documentaries.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Interactive Earth Map</h3>
+                            <p class="resource-description">Explore geological features, weather patterns, and more.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Virtual Earth Lab</h3>
+                            <p class="resource-description">Conduct earth science experiments in a virtual environment.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+        
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Earth model controls
+        const earthButtons = document.querySelectorAll('.earth-controls button');
+        const earthGlobe = document.querySelector('.earth-globe');
+        
+        earthButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Clear current layers
+                const layers = document.querySelectorAll('.earth-layer');
+                layers.forEach(layer => layer.remove());
+                
+                // Add layers based on button clicked
+                if (button.textContent === 'Show Layers') {
+                    earthGlobe.innerHTML += `
+                        <div class="earth-layer earth-layer-1"></div>
+                        <div class="earth-layer earth-layer-2"></div>
+                    `;
+                } else if (button.textContent === 'Show Plates') {
+                    earthGlobe.innerHTML += `
+                        <div style="position: absolute; width: 100%; height: 100%; border-radius: 50%; background: url('https://picsum.photos/seed/tectonicplates/200/200.jpg') center/cover;"></div>
+                    `;
+                } else if (button.textContent === 'Show Atmosphere') {
+                    earthGlobe.innerHTML += `
+                        <div class="earth-layer earth-layer-1" style="background: rgba(135, 206, 235, 0.3);"></div>
+                        <div class="earth-layer earth-layer-2" style="background: rgba(135, 206, 235, 0.2);"></div>
+                    `;
+                }
+            });
+        });
+        
+        // Weather controls
+        const weatherButtons = document.querySelectorAll('.weather-option');
+        const weatherModel = document.getElementById('weather-model');
+        
+        weatherButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const weatherType = button.getAttribute('data-weather');
+                
+                // Clear current weather
+                weatherModel.innerHTML = '';
+                
+                // Add weather elements based on button clicked
+                if (weatherType === 'sunny') {
+                    weatherModel.innerHTML = `
+                        <div class="sun">☀</div>
+                    `;
+                } else if (weatherType === 'rainy') {
+                    weatherModel.innerHTML = `
+                        <div class="cloud"></div>
+                        <div class="rain rain-1"></div>
+                        <div class="rain rain-2"></div>
+                        <div class="rain rain-3"></div>
+                        <div class="rain rain-4"></div>
+                    `;
+                } else if (weatherType === 'snowy') {
+                    weatherModel.innerHTML = `
+                        <div class="cloud"></div>
+                        <div class="snow snow-1"></div>
+                        <div class="snow snow-2"></div>
+                        <div class="snow snow-3"></div>
+                        <div class="snow snow-4"></div>
+                    `;
+                } else if (weatherType === 'stormy') {
+                    weatherModel.innerHTML = `
+                        <div class="cloud" style="background-color: #95a5a6;"></div>
+                        <div class="rain rain-1"></div>
+                        <div class="rain rain-2"></div>
+                        <div class="rain rain-3"></div>
+                        <div class="rain rain-4"></div>
+                        <div class="lightning"></div>
+                    `;
+                }
+            });
+        });
+        
+        // Quiz functionality
+        const checkButtons = document.querySelectorAll('.quiz-button');
+        
+        checkButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const buttonId = button.id;
+                const quizNumber = buttonId.replace('check', '');
+                const options = document.querySelectorAll(`#check${quizNumber}`).previousElementSibling.querySelectorAll('.quiz-option');
+                const feedback = document.getElementById(`feedback${quizNumber}`);
+                
+                let selectedOption = null;
+                let correctAnswer = false;
+                
+                options.forEach(option => {
+                    if (option.classList.contains('selected')) {
+                        selectedOption = option;
+                        if (option.getAttribute('data-answer') === 'true') {
+                            correctAnswer = true;
+                            option.classList.add('correct');
+                        } else {
+                            option.classList.add('incorrect');
+                        }
+                    }
+                    
+                    // Show correct answer if wrong answer selected
+                    if (option.getAttribute('data-answer') === 'true' && !correctAnswer) {
+                        option.classList.add('correct');
+                    }
+                });
+                
+                if (selectedOption) {
+                    feedback.classList.add('show');
+                    if (correctAnswer) {
+                        feedback.classList.add('correct');
+                        feedback.classList.remove('incorrect');
+                        feedback.innerHTML = '<p>Correct! ' + feedback.querySelector('p').textContent.split('!')[1] + '</p>';
+                    } else {
+                        feedback.classList.add('incorrect');
+                        feedback.classList.remove('correct');
+                        feedback.innerHTML = '<p>Incorrect. ' + feedback.querySelector('p').textContent.split('!')[1] + '</p>';
+                    }
+                    
+                    // Disable options after answering
+                    options.forEach(option => {
+                        option.style.pointerEvents = 'none';
+                    });
+                    
+                    // Change button text
+                    button.textContent = 'Next Question';
+                    button.disabled = true;
+                } else {
+                    alert('Please select an answer first.');
+                }
+            });
+        });
+        
+        // Option selection
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from siblings
+                const siblings = option.parentElement.querySelectorAll('.quiz-option');
+                siblings.forEach(sibling => sibling.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Political Science - Social Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-card ul li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .image-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .video-container {
+            margin: 1.5rem 0;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .poli-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .poli-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .poli-header {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .poli-header i {
+            font-size: 1.5rem;
+        }
+
+        .poli-header h3 {
+            margin: 0;
+        }
+
+        .poli-content {
+            padding: 1.5rem;
+        }
+
+        .poli-content h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="Social-Science.html">Social Science</a> > Political Science
+        </div>
+        
+        <h1 class="page-title">Political Science</h1>
+        
+        <div class="content-container">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Introduction to Political Science</h2>
+                    <p>Political Science is the study of government, political processes, and political behavior. It examines how power is distributed and exercised in societies, how political systems function, and how citizens interact with their governments. Understanding political science helps us comprehend the structures that shape our laws, policies, and international relations.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/politicalscience/800/400.jpg" alt="Government Building">
+                        <p class="image-caption">Government buildings symbolize political power and governance</p>
+                    </div>
+                </div>
+                
+                <div class="poli-card">
+                    <div class="poli-header">
+                        <i class="fas fa-landmark"></i>
+                        <h3>Forms of Government</h3>
+                    </div>
+                    <div class="poli-content">
+                        <p>Political systems vary in how power is distributed and exercised:</p>
+                        
+                        <h4>Democracy</h4>
+                        <ul>
+                            <li>Direct democracy: Citizens vote on laws directly</li>
+                            <li>Representative democracy: Citizens elect representatives to make decisions</li>
+                            <li>Constitutional democracy: Government limited by a constitution</li>
+                            <li>Liberal democracy: Protects individual rights and freedoms</li>
+                        </ul>
+                        
+                        <h4>Authoritarian Systems</h4>
+                        <ul>
+                            <li>Monarchy: Power held by a single ruler (king or queen)</li>
+                            <li>Dictatorship: Power concentrated in one person or small group</li>
+                            <li>Totalitarianism: Government controls all aspects of life</li>
+                            <li>Military junta: Government controlled by military leaders</li>
+                        </ul>
+                        
+                        <h4>Hybrid Systems</h4>
+                        <ul>
+                            <li>Constitutional monarchy: Monarch with limited powers</li>
+                            <li>Parliamentary republic: President and parliament share power</li>
+                            <li>Federal system: Power divided between central and regional governments</li>
+                            <li>Confederation: Loose alliance of independent states</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="poli-card">
+                    <div class="poli-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Political Ideologies</h3>
+                    </div>
+                    <div class="poli-content">
+                        <p>Political ideologies are sets of beliefs about how society should function:</p>
+                        
+                        <h4>Liberalism</h4>
+                        <ul>
+                            <li>Emphasizes individual rights and freedoms</li>
+                            <li>Supports limited government intervention</li>
+                            <li>Advocates for free markets and democracy</li>
+                            <li>Focuses on equality before the law</li>
+                        </ul>
+                        
+                        <h4>Conservatism</h4>
+                        <ul>
+                            <li>Values tradition and established institutions</li>
+                            <li>Supports gradual change rather than revolution</li>
+                            <li>Emphasizes law and order</li>
+                            <li>Advocates for strong national defense</li>
+                        </ul>
+                        
+                        <h4>Socialism</h4>
+                        <ul>
+                            <li>Advocates for collective ownership of resources</li>
+                            <li>Supports wealth redistribution</li>
+                            <li>Emphasizes economic equality</li>
+                            <li>Supports government control of key industries</li>
+                        </ul>
+                        
+                        <h4>Nationalism</h4>
+                        <ul>
+                            <li>Promotes national identity and interests</li>
+                            <li>Emphasizes sovereignty and independence</li>
+                            <li>Can be civic (based on shared values) or ethnic (based on shared heritage)</li>
+                            <li>May promote unity or lead to conflict with other nations</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="poli-card">
+                    <div class="poli-header">
+                        <i class="fas fa-gavel"></i>
+                        <h3>Political Institutions</h3>
+                    </div>
+                    <div class="poli-content">
+                        <p>Political systems are organized through various institutions:</p>
+                        
+                        <h4>Legislative Branch</h4>
+                        <ul>
+                            <li>Creates laws and policies</li>
+                            <li>Represents citizens' interests</li>
+                            <li>Controls government spending</li>
+                            <li>Examples: Congress, Parliament, National Assembly</li>
+                        </ul>
+                        
+                        <h4>Executive Branch</h4>
+                        <ul>
+                            <li>Implements and enforces laws</li>
+                            <li>Manages government operations</li>
+                            <li>Represents the country internationally</li>
+                            <li>Examples: President, Prime Minister, Cabinet</li>
+                        </ul>
+                        
+                        <h4>Judicial Branch</h4>
+                        <ul>
+                            <li>Interprets laws and constitution</li>
+                            <li>Resolves disputes</li>
+                            <li>Ensures laws are applied fairly</li>
+                            <li>Examples: Supreme Court, Constitutional Court</li>
+                        </ul>
+                        
+                        <h4>Bureaucracy</h4>
+                        <ul>
+                            <li>Implements government policies</li>
+                            <li>Provides public services</li>
+                            <li>Manages government operations</li>
+                            <li>Examples: Ministries, Departments, Agencies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>International Relations</h2>
+                    <p>International relations examines how countries interact with each other:</p>
+                    
+                    <h3>Foreign Policy</h3>
+                    <ul>
+                        <li>Diplomacy: Negotiations between countries</li>
+                        <li>Trade agreements: Economic relationships between nations</li>
+                        <li>Defense alliances: Military cooperation</li>
+                        <li>Foreign aid: Assistance to other countries</li>
+                    </ul>
+                    
+                    <h3>International Organizations</h3>
+                    <ul>
+                        <li>United Nations: Promotes peace and cooperation</li>
+                        <li>World Trade Organization: Regulates international trade</li>
+                        <li>International Monetary Fund: Manages global financial system</li>
+                        <li>World Health Organization: Addresses global health issues</li>
+                    </ul>
+                    
+                    <h3>Global Issues</h3>
+                    <ul>
+                        <li>Climate change: Environmental challenges requiring international cooperation</li>
+                        <li>Terrorism: Transnational threats to security</li>
+                        <li>Human rights: Universal standards of treatment</li>
+                        <li>Migration: Movement of people across borders</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <h4>Political Science Study Tip</h4>
+                        <p>When studying political science, consider multiple perspectives and avoid bias. Political issues often have valid arguments from different viewpoints. Critical thinking and understanding of various ideologies will help you analyze political situations more effectively.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Civic Participation</h2>
+                    <p>Civic participation involves citizens engaging in political processes:</p>
+                    
+                    <h3>Voting</h3>
+                    <ul>
+                        <li>Electing representatives: Choosing leaders</li>
+                        <li>Referendums: Voting on specific issues</li>
+                        <li>Local elections: Selecting community leaders</li>
+                        <li>Voting rights: Ensuring fair access to voting</li>
+                    </ul>
+                    
+                    <h3>Political Activism</h3>
+                    <ul>
+                        <li>Protests: Public demonstrations</li>
+                        <li>Petitions: Collecting signatures for causes</li>
+                        <li>Campaigns: Supporting candidates or issues</li>
+                        <li>Community organizing: Mobilizing local action</li>
+                    </ul>
+                    
+                    <h3>Civic Education</h3>
+                    <ul>
+                        <li>Understanding government structures</li>
+                        <li>Knowing rights and responsibilities</li>
+                        <li>Following current events</li>
+                        <li>Engaging in civil discourse</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Introduction to Political Science" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Political Thinkers</h3>
+                    <ul>
+                        <li>Plato (428-348 BCE): Republic and philosopher-kings</li>
+                        <li>Aristotle (384-322 BCE): Classification of governments</li>
+                        <li>Niccolò Machiavelli (1469-1527): The Prince and political realism</li>
+                        <li>John Locke (1632-1704): Natural rights and social contract</li>
+                        <li>Karl Marx (1818-1883): Class struggle and socialism</li>
+                        <li>John Rawls (1921-2002): Theory of justice</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Political Careers</h3>
+                    <ul>
+                        <li>Elected official</li>
+                        <li>Policy analyst</li>
+                        <li>Diplomat</li>
+                        <li>Political consultant</li>
+                        <li>Lobbyist</li>
+                        <li>International relations specialist</li>
+                        <li>Civic educator</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Key Political Documents</h3>
+                    <ul>
+                        <li>Magna Carta (1215)</li>
+                        <li>U.S. Constitution (1787)</li>
+                        <li>Declaration of the Rights of Man (1789)</li>
+                        <li>Universal Declaration of Human Rights (1948)</li>
+                        <li>European Convention on Human Rights (1950)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

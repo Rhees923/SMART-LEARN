@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Learn 9</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-green: #1a5f23;
+            --secondary-green: #2e7d32;
+            --light-green: #4caf50;
+            --primary-blue: #1565c0;
+            --secondary-blue: #1e88e5;
+            --accent-yellow: #ffc107;
+            --accent-orange: #ff9800;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+            --gradient-1: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            --gradient-2: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+        }
+
+        [data-theme="dark"] {
+            --light-bg: #1a1a1a;
+            --dark-bg: #0d0d0d;
+            --text-dark: #e0e0e0;
+            --text-light: #b0b0b0;
+            --white: #121212;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: linear-gradient(45deg, #1a5f23, #1565c0, #ffc107, #ff9800);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--gradient-1);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-menu a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-icon i {
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 5px 0;
+        }
+
+        .dashboard-container {
+            flex: 1;
+            padding: 30px 0;
+        }
+
+        .welcome-section {
+            background: var(--gradient-1);
+            color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .welcome-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .streak-counter {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+        }
+
+        .streak-number {
+            font-size: 36px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .streak-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .progress-container {
+            margin-bottom: 15px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        .card-content {
+            margin-top: 15px;
+        }
+
+        .subject-list {
+            list-style: none;
+        }
+
+        .subject-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-bg);
+        }
+
+        .subject-item:last-child {
+            border-bottom: none;
+        }
+
+        .subject-name {
+            font-weight: 500;
+        }
+
+        .subject-progress {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .recent-activity {
+            margin-top: 30px;
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .activity-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .view-all {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .activity-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .activity-item {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.video {
+            background-color: #e3f2fd;
+            color: var(--primary-blue);
+        }
+
+        .activity-icon.quiz {
+            background-color: #e8f5e9;
+            color: var(--light-green);
+        }
+
+        .activity-icon.chapter {
+            background-color: #fff8e1;
+            color: var(--accent-yellow);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .activity-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .activity-score {
+            margin-left: auto;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .recommended-section {
+            margin-top: 30px;
+        }
+
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .recommended-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .recommended-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .recommended-image {
+            height: 140px;
+            background-color: var(--light-bg);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recommended-image i {
+            font-size: 40px;
+            color: var(--primary-green);
+        }
+
+        .recommended-content {
+            padding: 15px;
+        }
+
+        .recommended-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .recommended-description {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .recommended-btn {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .recommended-btn:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        .theme-option.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-yellow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .welcome-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .user-name {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recommended-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <div class="theme-option active" id="light-theme">
+            <i class="fas fa-sun"></i>
+        </div>
+        <div class="theme-option" id="dark-theme">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">S9</div>
+                    <div class="logo-text">
+                        <h1>Smart Learn 9</h1>
+                        <p>Kerala Syllabus Hub</p>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                    <a href="subjects.html">Subjects</a>
+                    <a href="textbooks.html">Textbooks</a>
+                    <a href="practice.html">Practice</a>
+                    <a href="videos.html">Videos</a>
+                    <a href="tools.html">Tools</a>
+                </nav>
+
+                <div class="user-menu">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+
+                    <div class="user-profile">
+                        <div class="user-avatar" id="user-avatar">JD</div>
+                        <span class="user-name" id="user-name">John Doe</span>
+                        <i class="fas fa-chevron-down"></i>
+                        
+                        <div class="dropdown">
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> My Profile
+                            </a>
+                            <a href="settings.html" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item" id="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="container">
+            <div class="welcome-section animate__animated animate__fadeIn">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h2>Welcome back, <span id="welcome-user-name">John</span>!</h2>
+                        <p>You're making great progress in your studies. Keep up the good work!</p>
+                    </div>
+                    <div class="streak-counter">
+                        <div class="streak-number">
+                            <i class="fas fa-fire"></i> 15
+                        </div>
+                        <div class="streak-text">Day Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card animate__animated animate__fadeInUp">
+                    <div class="card-header">
+                        <h3 class="card-title">Overall Progress</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Completion</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>You've completed 13 out of 20 chapters this month.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="card-header">
+                        <h3 class="card-title">Subjects Progress</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <ul class="subject-list">
+                            <li class="subject-item">
+                                <span class="subject-name">Mathematics</span>
+                                <span class="subject-progress">80%</span>
+                            </li>
+                            <li class="subject-item">
+                                <span class="subject-name">Science</span>
+                                <span class="subject-progress">65%</span>
+                            </li>
+                            <li class="subject-item">
+                                <span class="subject-name">Social Science</span>
+                                <span class="subject-progress">70%</span>
+                            </li>
+                            <li class="subject-item">
+                                <span class="subject-name">Malayalam</span>
+                                <span class="subject-progress">55%</span>
+                            </li>
+                            <li class="subject-item">
+                                <span class="subject-name">English</span>
+                                <span class="subject-progress">60%</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="dashboard-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card-header">
+                        <h3 class="card-title">Achievements</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: flex; justify-content: space-around; margin-top: 15px;">
+                            <div style="text-align: center;">
+                                <i class="fas fa-medal" style="font-size: 24px; color: var(--accent-yellow);"></i>
+                                <p style="margin-top: 5px; font-size: 14px;">Quiz Master</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <i class="fas fa-fire-alt" style="font-size: 24px; color: var(--accent-orange);"></i>
+                                <p style="margin-top: 5px; font-size: 14px;">15 Day Streak</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <i class="fas fa-star" style="font-size: 24px; color: var(--accent-yellow);"></i>
+                                <p style="margin-top: 5px; font-size: 14px;">Top Performer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <div class="activity-header">
+                    <h3 class="activity-title">Recent Activity</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item animate__animated animate__fadeInLeft">
+                        <div class="activity-icon video">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Watched: Introduction to Photosynthesis</div>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                                <span><i class="fas fa-book"></i> Science</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-item animate__animated animate__fadeInLeft" style="animation-delay: 0.1s;">
+                        <div class="activity-icon quiz">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Completed: Mathematics Quiz - Chapter 3</div>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-clock"></i> Yesterday</span>
+                                <span><i class="fas fa-book"></i> Mathematics</span>
+                            </div>
+                        </div>
+                        <div class="activity-score">85%</div>
+                    </div>
+                    <div class="activity-item animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+                        <div class="activity-icon chapter">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Completed: Chapter 5 - The Mughal Empire</div>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-clock"></i> 2 days ago</span>
+                                <span><i class="fas fa-book"></i> Social Science</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommended-section">
+                <div class="activity-header">
+                    <h3 class="activity-title">Recommended for You</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="recommended-grid">
+                    <div class="recommended-card animate__animated animate__fadeInUp">
+                        <div class="recommended-image">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title">Science Lab Simulation</h4>
+                            <p class="recommended-description">Interactive experiments for your Science lessons</p>
+                            <a href="#" class="recommended-btn">Try Now</a>
+                        </div>
+                    </div>
+                    <div class="recommended-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="recommended-image">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title">Brain Teasers</h4>
+                            <p class="recommended-description">Challenge your mind with these puzzles</p>
+                            <a href="#" class="recommended-btn">Play Now</a>
+                        </div>
+                    </div>
+                    <div class="recommended-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="recommended-image">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title">Study Group</h4>
+                            <p class="recommended-description">Join a study group for Mathematics</p>
+                            <a href="#" class="recommended-btn">Join Now</a>
+                        </div>
+                    </div>
+                    <div class="recommended-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                        <div class="recommended-image">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title">Practice Papers</h4>
+                            <p class="recommended-description">Previous year question papers with solutions</p>
+                            <a href="#" class="recommended-btn">Download</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Smart Learn 9</h3>
+                    <p>Smart Learn 9 is a comprehensive educational platform designed specifically for Kerala Syllabus students.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="subjects.html"><i class="fas fa-chevron-right"></i> Subjects</a></li>
+                        <li><a href="textbooks.html"><i class="fas fa-chevron-right"></i> Textbooks</a></li>
+                        <li><a href="practice.html"><i class="fas fa-chevron-right"></i> Practice</a></li>
+                        <li><a href="videos.html"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Smart Learn 9. All rights reserved. Designed with <i class="fas fa-heart" style="color: var(--accent-orange);"></i> for Kerala students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize theme from localStorage or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        // Update theme toggle buttons
+        if (savedTheme === 'dark') {
+            document.getElementById('light-theme').classList.remove('active');
+            document.getElementById('dark-theme').classList.add('active');
+        }
+
+        // Theme toggle functionality
+        document.getElementById('light-theme').addEventListener('click', function() {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            document.getElementById('light-theme').classList.add('active');
+            document.getElementById('dark-theme').classList.remove('active');
+        });
+
+        document.getElementById('dark-theme').addEventListener('click', function() {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            document.getElementById('dark-theme').classList.add('active');
+            document.getElementById('light-theme').classList.remove('active');
+        });
+
+        // User authentication system
+        class UserAuth {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('users')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            }
+
+            getCurrentUser() {
+                return this.currentUser;
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        const auth = new UserAuth();
+        
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = auth.getCurrentUser();
+            
+            if (!currentUser) {
+                // Redirect to login if not authenticated
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Update UI with user information
+            updateUIWithUserData(currentUser);
+        });
+
+        function updateUIWithUserData(user) {
+            // Update welcome message
+            const welcomeUserName = document.getElementById('welcome-user-name');
+            if (welcomeUserName) {
+                welcomeUserName.textContent = user.name.split(' ')[0]; // Show first name only
+            }
+            
+            // Update user profile dropdown
+            const userName = document.getElementById('user-name');
+            if (userName) {
+                userName.textContent = user.name;
+            }
+            
+            // Update user avatar with initials
+            const userAvatar = document.getElementById('user-avatar');
+            if (userAvatar) {
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                userAvatar.textContent = initials;
+            }
+        }
+
+        // User profile dropdown
+        const userProfile = document.querySelector('.user-profile');
+        const dropdown = document.querySelector('.dropdown');
+
+        userProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function() {
+            dropdown.classList.remove('active');
+        });
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                auth.logout();
+            });
+        }
+
+        // Notification icon click
+        const notificationIcon = document.querySelector('.notification-icon');
+        notificationIcon.addEventListener('click', function() {
+            // In a real implementation, this would show a notification dropdown
+            alert('Notifications would appear here in a full implementation');
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                // In a real implementation, this would toggle a mobile menu
+                alert('Mobile menu would appear here in a full implementation');
+            });
+        }
+
+        // Animate progress bars on page load
+        window.addEventListener('load', function() {
+            const progressFills = document.querySelectorAll('.progress-fill');
+            
+            setTimeout(() => {
+                progressFills.forEach(fill => {
+                    const width = fill.style.width;
+                    fill.style.width = '0';
+                    setTimeout(() => {
+                        fill.style.width = width;
+                    }, 100);
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>

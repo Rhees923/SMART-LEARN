@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Smart Learn 9</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-green: #1a5f23;
+            --secondary-green: #2e7d32;
+            --light-green: #4caf50;
+            --primary-blue: #1565c0;
+            --secondary-blue: #1e88e5;
+            --accent-yellow: #ffc107;
+            --accent-orange: #ff9800;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+            --gradient-1: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            --gradient-2: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+        }
+
+        [data-theme="dark"] {
+            --light-bg: #1a1a1a;
+            --dark-bg: #0d0d0d;
+            --text-dark: #e0e0e0;
+            --text-light: #b0b0b0;
+            --white: #121212;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: linear-gradient(45deg, #1a5f23, #1565c0, #ffc107, #ff9800);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--gradient-1);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-menu a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-icon i {
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 5px 0;
+        }
+
+        /* Fixed Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        .theme-option.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .settings-container {
+            flex: 1;
+            padding: 30px 0;
+        }
+
+        .settings-header {
+            margin-bottom: 30px;
+        }
+
+        .settings-title {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .settings-subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .settings-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .settings-sidebar {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .settings-nav {
+            list-style: none;
+        }
+
+        .settings-nav li {
+            margin-bottom: 15px;
+        }
+
+        .settings-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .settings-nav a:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-green);
+        }
+
+        .settings-nav a.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .settings-nav i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .settings-main {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .settings-section {
+            margin-bottom: 30px;
+        }
+
+        .settings-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-bg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-bg);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(26, 95, 35, 0.1);
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 2px solid var(--light-bg);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-option:hover {
+            border-color: var(--primary-green);
+        }
+
+        .theme-option.selected {
+            border-color: var(--primary-green);
+            background-color: rgba(26, 95, 35, 0.1);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background-color: var(--light-bg);
+            border-radius: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        .toggle-switch input:checked ~ .toggle-switch {
+            background-color: var(--primary-green);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: var(--gradient-1);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 35, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background-color: var(--light-bg);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .strength-weak {
+            width: 33%;
+            background-color: #dc3545;
+        }
+
+        .strength-medium {
+            width: 66%;
+            background-color: var(--accent-yellow);
+        }
+
+        .strength-strong {
+            width: 100%;
+            background-color: var(--light-green);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-yellow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .settings-content {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-sidebar {
+                order: 2;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .user-name {
+                display: none;
+            }
+
+            .settings-main {
+                padding: 20px;
+            }
+
+            .settings-sidebar {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- Fixed Theme Toggle -->
+    <div class="theme-toggle">
+        <div class="theme-option active" id="light-theme">
+            <i class="fas fa-sun"></i>
+        </div>
+        <div class="theme-option" id="dark-theme">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">S9</div>
+                    <div class="logo-text">
+                        <h1>Smart Learn 9</h1>
+                        <p>Kerala Syllabus Hub</p>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="subjects.html">Subjects</a>
+                    <a href="textbooks.html">Textbooks</a>
+                    <a href="practice.html">Practice</a>
+                    <a href="videos.html">Videos</a>
+                    <a href="tools.html">Tools</a>
+                </nav>
+
+                <div class="user-menu">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+
+                    <div class="user-profile">
+                        <div class="user-avatar" id="user-avatar">JD</div>
+                        <span class="user-name" id="user-name">John Doe</span>
+                        <i class="fas fa-chevron-down"></i>
+                        
+                        <div class="dropdown">
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> My Profile
+                            </a>
+                            <a href="settings.html" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="settings-container">
+        <div class="container">
+            <div class="settings-header animate__animated animate__fadeIn">
+                <h1 class="settings-title">Settings</h1>
+                <p class="settings-subtitle">Manage your account settings and preferences</p>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-sidebar animate__animated animate__fadeInLeft">
+                    <ul class="settings-nav">
+                        <li><a href="#profile" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                        <li><a href="#account"><i class="fas fa-lock"></i> Account</a></li>
+                        <li><a href="#notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a></li>
+                        <li><a href="#appearance"><i class="fas fa-palette"></i> Appearance</a></li>
+                        <li><a href="#danger"><i class="fas fa-exclamation-triangle"></i> Danger Zone</a></li>
+                    </ul>
+                </div>
+
+                <div class="settings-main animate__animated animate__fadeInRight">
+                    <!-- Profile Settings -->
+                    <div class="settings-section" id="profile-section">
+                        <h2 class="section-title">Profile Settings</h2>
+                        
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" class="form-control" placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio" class="form-control" rows="4" placeholder="Tell us about yourself"></textarea>
+                        </div>
+
+                        <button class="btn" id="save-profile">Save Profile</button>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="settings-section" id="account-section" style="display: none;">
+                        <h2 class="section-title">Account Settings</h2>
+                        
+                        <div class="form-group">
+                            <label for="current-password">Current Password</label>
+                            <input type="password" id="current-password" class="form-control" placeholder="Enter current password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password" class="form-control" placeholder="Enter new password">
+                            <div class="password-strength">
+                                <div class="strength-bar" id="password-strength"></div>
+                            </div>
+                            <div class="form-help">Password must be at least 8 characters long</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm New Password</label>
+                            <input type="password" id="confirm-password" class="form-control" placeholder="Confirm new password">
+                        </div>
+
+                        <button class="btn" id="change-password">Change Password</button>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="settings-section" id="notifications-section" style="display: none;">
+                        <h2 class="section-title">Notification Settings</h2>
+                        
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="email-notifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Email Notifications
+                        </div>
+
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="push-notifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Push Notifications
+                        </div>
+
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="study-reminders" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Study Reminders
+                        </div>
+
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="achievement-alerts" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Achievement Alerts
+                        </div>
+
+                        <button class="btn" id="save-notifications">Save Preferences</button>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="settings-section" id="privacy-section" style="display: none;">
+                        <h2 class="section-title">Privacy Settings</h2>
+                        
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profile-visibility" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Make Profile Public
+                        </div>
+
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-progress" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Show Progress to Friends
+                        </div>
+
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="data-sharing">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            Share Anonymous Usage Data
+                        </div>
+
+                        <button class="btn" id="save-privacy">Save Privacy Settings</button>
+                    </div>
+
+                    <!-- Appearance Settings -->
+                    <div class="settings-section" id="appearance-section" style="display: none;">
+                        <h2 class="section-title">Appearance Settings</h2>
+                        
+                        <div class="form-group">
+                            <label>Theme</label>
+                            <div class="theme-options">
+                                <div class="theme-option selected" data-theme="light">
+                                    <i class="fas fa-sun"></i>
+                                    Light
+                                </div>
+                                <div class="theme-option" data-theme="dark">
+                                    <i class="fas fa-moon"></i>
+                                    Dark
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="font-size">Font Size</label>
+                            <select id="font-size" class="form-control">
+                                <option value="small">Small</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="large">Large</option>
+                            </select>
+                        </div>
+
+                        <button class="btn" id="save-appearance">Save Appearance</button>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-section" id="danger-section" style="display: none;">
+                        <h2 class="section-title">Danger Zone</h2>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-secondary" id="export-data">Export My Data</button>
+                        </div>
+
+                        <div class="form-group">
+                            <button class="btn btn-danger" id="delete-account">Delete Account</button>
+                            <div class="form-help">This action cannot be undone</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Smart Learn 9</h3>
+                    <p>Smart Learn 9 is a comprehensive educational platform designed specifically for Kerala Syllabus students.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="subjects.html"><i class="fas fa-chevron-right"></i> Subjects</a></li>
+                        <li><a href="textbooks.html"><i class="fas fa-chevron-right"></i> Textbooks</a></li>
+                        <li><a href="practice.html"><i class="fas fa-chevron-right"></i> Practice</a></li>
+                        <li><a href="videos.html"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Smart Learn 9. All rights reserved. Designed with <i class="fas fa-heart" style="color: var(--accent-orange);"></i> for Kerala students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User authentication system
+        class UserAuth {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('users')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            }
+
+            getCurrentUser() {
+                return this.currentUser;
+            }
+
+            updateUser(userData) {
+                const userIndex = this.users.findIndex(user => user.id === this.currentUser.id);
+                if (userIndex !== -1) {
+                    this.users[userIndex] = { ...this.users[userIndex], ...userData };
+                    this.currentUser = { ...this.currentUser, ...userData };
+                    localStorage.setItem('users', JSON.stringify(this.users));
+                    localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+                    return true;
+                }
+                return false;
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        const auth = new UserAuth();
+        
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = auth.getCurrentUser();
+            
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Update UI with user information
+            updateUIWithUserData(currentUser);
+            
+            // Initialize theme from localStorage
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Update theme toggle buttons
+            if (savedTheme === 'dark') {
+                document.getElementById('light-theme').classList.remove('active');
+                document.getElementById('dark-theme').classList.add('active');
+            }
+            
+            // Update appearance section theme options
+            document.querySelectorAll('[data-theme]').forEach(option => {
+                option.classList.remove('selected');
+                if (option.getAttribute('data-theme') === savedTheme) {
+                    option.classList.add('selected');
+                }
+            });
+        });
+
+        function updateUIWithUserData(user) {
+            // Update user profile dropdown
+            const userName = document.getElementById('user-name');
+            const userAvatar = document.getElementById('user-avatar');
+            
+            if (userName) {
+                userName.textContent = user.name;
+            }
+            
+            if (userAvatar) {
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                userAvatar.textContent = initials;
+            }
+
+            // Pre-fill form fields with user data
+            document.getElementById('full-name').value = user.name || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('bio').value = user.bio || '';
+        }
+
+        // Fixed theme toggle functionality (like login page)
+        document.getElementById('light-theme').addEventListener('click', function() {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            document.getElementById('light-theme').classList.add('active');
+            document.getElementById('dark-theme').classList.remove('active');
+            
+            // Update appearance section theme options
+            document.querySelectorAll('[data-theme]').forEach(option => {
+                option.classList.remove('selected');
+                if (option.getAttribute('data-theme') === 'light') {
+                    option.classList.add('selected');
+                }
+            });
+        });
+
+        document.getElementById('dark-theme').addEventListener('click', function() {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            document.getElementById('dark-theme').classList.add('active');
+            document.getElementById('light-theme').classList.remove('active');
+            
+            // Update appearance section theme options
+            document.querySelectorAll('[data-theme]').forEach(option => {
+                option.classList.remove('selected');
+                if (option.getAttribute('data-theme') === 'dark') {
+                    option.classList.add('selected');
+                }
+            });
+        });
+
+        // Settings navigation
+        const settingsNav = document.querySelectorAll('.settings-nav a');
+        const settingsSections = document.querySelectorAll('.settings-section');
+
+        settingsNav.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const sectionId = this.getAttribute('href').substring(1) + '-section';
+                
+                // Update active nav
+                settingsNav.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding section
+                settingsSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    targetSection.classList.add('animate__animated', 'animate__fadeIn');
+                }
+            });
+        });
+
+        // User profile dropdown
+        const userProfile = document.querySelector('.user-profile');
+        const dropdown = document.querySelector('.dropdown');
+
+        userProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function() {
+            dropdown.classList.remove('active');
+        });
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                auth.logout();
+            });
+        }
+
+        // Save profile
+        document.getElementById('save-profile').addEventListener('click', function() {
+            const userData = {
+                name: document.getElementById('full-name').value,
+                phone: document.getElementById('phone').value,
+                bio: document.getElementById('bio').value
+            };
+            
+            if (auth.updateUser(userData)) {
+                alert('Profile updated successfully!');
+                updateUIWithUserData(auth.getCurrentUser());
+            }
+        });
+
+        // Change password
+        document.getElementById('change-password').addEventListener('click', function() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all password fields');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+            
+            // In a real app, this would verify the current password
+            // For demo purposes, we'll just update it
+            if (auth.updateUser({ password: newPassword })) {
+                alert('Password changed successfully!');
+                // Clear password fields
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+            }
+        });
+
+        // Password strength indicator
+        document.getElementById('new-password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('password-strength');
+            
+            if (password.length < 6) {
+                strengthBar.className = 'strength-bar strength-weak';
+            } else if (password.length < 10) {
+                strengthBar.className = 'strength-bar strength-medium';
+            } else {
+                strengthBar.className = 'strength-bar strength-strong';
+            }
+        });
+
+        // Save notification preferences
+        document.getElementById('save-notifications').addEventListener('click', function() {
+            const preferences = {
+                emailNotifications: document.getElementById('email-notifications').checked,
+                pushNotifications: document.getElementById('push-notifications').checked,
+                studyReminders: document.getElementById('study-reminders').checked,
+                achievementAlerts: document.getElementById('achievement-alerts').checked
+            };
+            
+            if (auth.updateUser({ preferences })) {
+                alert('Notification preferences saved successfully!');
+            }
+        });
+
+        // Save privacy settings
+        document.getElementById('save-privacy').addEventListener('click', function() {
+            const privacySettings = {
+                profileVisibility: document.getElementById('profile-visibility').checked,
+                showProgress: document.getElementById('show-progress').checked,
+                dataSharing: document.getElementById('data-sharing').checked
+            };
+            
+            if (auth.updateUser({ privacy: privacySettings })) {
+                alert('Privacy settings saved successfully!');
+            }
+        });
+
+        // Appearance section theme options
+        document.querySelectorAll('[data-theme]').forEach(option => {
+            option.addEventListener('click', function() {
+                const theme = this.getAttribute('data-theme');
+                
+                // Update selected state
+                document.querySelectorAll('[data-theme]').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                // Apply theme
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    document.getElementById('dark-theme').classList.add('active');
+                    document.getElementById('light-theme').classList.remove('active');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    document.getElementById('light-theme').classList.add('active');
+                    document.getElementById('dark-theme').classList.remove('active');
+                }
+            });
+        });
+
+        // Save appearance settings
+        document.getElementById('save-appearance').addEventListener('click', function() {
+            const appearanceSettings = {
+                theme: document.querySelector('[data-theme].selected').getAttribute('data-theme'),
+                fontSize: document.getElementById('font-size').value
+            };
+            
+            if (auth.updateUser({ appearance: appearanceSettings })) {
+                alert('Appearance settings saved successfully!');
+            }
+        });
+
+        // Export data
+        document.getElementById('export-data').addEventListener('click', function() {
+            const userData = auth.getCurrentUser();
+            const dataStr = JSON.stringify(userData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'smartlearn9_data.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        });
+
+        // Delete account
+        document.getElementById('delete-account').addEventListener('click', function() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                // In a real app, this would make an API call to delete the account
+                alert('Account deletion requested. You will receive a confirmation email shortly.');
+                
+                // For demo purposes, we'll just log out
+                setTimeout(() => {
+                    auth.logout();
+                }, 2000);
+            }
+        });
+
+        // Notification icon click
+        const notificationIcon = document.querySelector('.notification-icon');
+        notificationIcon.addEventListener('click', function() {
+            alert('Notifications would appear here in a full implementation');
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                alert('Mobile menu would appear here in a full implementation');
+            });
+        }
+    </script>
+</body>
+</html>

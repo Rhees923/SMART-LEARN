@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geography - Social Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-card ul li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .image-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .video-container {
+            margin: 1.5rem 0;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .geo-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .geo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .geo-header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .geo-header i {
+            font-size: 1.5rem;
+        }
+
+        .geo-header h3 {
+            margin: 0;
+        }
+
+        .geo-content {
+            padding: 1.5rem;
+        }
+
+        .geo-content h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="Social-Science.html">Social Science</a> > Geography
+        </div>
+        
+        <h1 class="page-title">Geography</h1>
+        
+        <div class="content-container">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Introduction to Geography</h2>
+                    <p>Geography is the study of Earth's physical features, inhabitants, and phenomena. It encompasses both physical geography (natural environment) and human geography (human activities and their impact on the environment). Understanding geography helps us comprehend the complex relationships between people and their surroundings, and how these relationships shape our world.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/geography/800/400.jpg" alt="Geographical Landscape">
+                        <p class="image-caption">Diverse geographical features that shape our planet</p>
+                    </div>
+                </div>
+                
+                <div class="geo-card">
+                    <div class="geo-header">
+                        <i class="fas fa-mountain"></i>
+                        <h3>Physical Geography</h3>
+                    </div>
+                    <div class="geo-content">
+                        <p>Physical geography focuses on natural features and processes of Earth:</p>
+                        
+                        <h4>Landforms</h4>
+                        <ul>
+                            <li>Mountains: Elevated landforms with steep slopes</li>
+                            <li>Plains: Flat or gently rolling areas of land</li>
+                            <li>Plateaus: Flat-topped elevated areas</li>
+                            <li>Valleys: Low areas between hills or mountains</li>
+                            <li>Coastlines: Areas where land meets the sea</li>
+                        </ul>
+                        
+                        <h4>Bodies of Water</h4>
+                        <ul>
+                            <li>Oceans: Large bodies of saltwater covering most of Earth</li>
+                            <li>Rivers: Natural flowing watercourses</li>
+                            <li>Lakes: Large bodies of freshwater surrounded by land</li>
+                            <li>Glaciers: Massive bodies of moving ice</li>
+                            <li>Groundwater: Water stored beneath Earth's surface</li>
+                        </ul>
+                        
+                        <h4>Climate Systems</h4>
+                        <ul>
+                            <li>Atmosphere: Layer of gases surrounding Earth</li>
+                            <li>Weather: Short-term atmospheric conditions</li>
+                            <li>Climate: Long-term weather patterns</li>
+                            <li>Biomes: Large ecosystems with similar climate and vegetation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="geo-card">
+                    <div class="geo-header">
+                        <i class="fas fa-city"></i>
+                        <h3>Human Geography</h3>
+                    </div>
+                    <div class="geo-content">
+                        <p>Human geography examines human activities and their relationship with the environment:</p>
+                        
+                        <h4>Population and Settlement</h4>
+                        <ul>
+                            <li>Population distribution: Patterns of where people live</li>
+                            <li>Urbanization: Growth of cities and urban areas</li>
+                            <li>Rural settlement: Patterns of countryside living</li>
+                            <li>Migration: Movement of people between places</li>
+                        </ul>
+                        
+                        <h4>Economic Geography</h4>
+                        <ul>
+                            <li>Agriculture: Farming systems and land use</li>
+                            <li>Industry: Manufacturing and production locations</li>
+                            <li>Services: Economic activities providing intangible products</li>
+                            <li>Trade: Exchange of goods and services between regions</li>
+                        </ul>
+                        
+                        <h4>Cultural Geography</h4>
+                        <ul>
+                            <li>Language: Distribution and evolution of languages</li>
+                            <li>Religion: Spatial patterns of religious beliefs</li>
+                            <li>Ethnicity: Distribution of ethnic groups</li>
+                            <li>Cultural landscapes: Human-modified environments</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="geo-card">
+                    <div class="geo-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>Geographic Tools and Techniques</h3>
+                    </div>
+                    <div class="geo-content">
+                        <p>Geographers use various tools and techniques to study Earth:</p>
+                        
+                        <h4>Maps and Mapping</h4>
+                        <ul>
+                            <li>Physical maps: Show natural features</li>
+                            <li>Political maps: Display boundaries and administrative divisions</li>
+                            <li>Thematic maps: Focus on specific topics like population or climate</li>
+                            <li>Topographic maps: Show elevation and landform details</li>
+                            <li>GIS (Geographic Information Systems): Digital mapping and analysis</li>
+                        </ul>
+                        
+                        <h4>Remote Sensing</h4>
+                        <ul>
+                            <li>Satellite imagery: Images captured from space</li>
+                            <li>Aerial photography: Photos taken from aircraft</li>
+                            <li>LiDAR: Light detection and ranging technology</li>
+                            <li>GPS (Global Positioning System): Location determination technology</li>
+                        </ul>
+                        
+                        <h4>Field Research</h4>
+                        <ul>
+                            <li>Surveys: Collecting data through questionnaires</li>
+                            <li>Observations: Direct recording of phenomena</li>
+                            <li>Sampling: Collecting representative data</li>
+                            <li>Measurements: Quantitative data collection</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Environmental Geography</h2>
+                    <p>Environmental geography explores the interactions between humans and the environment:</p>
+                    
+                    <h3>Natural Resources</h3>
+                    <ul>
+                        <li>Renewable resources: Resources that can be replenished (solar, wind, water)</li>
+                        <li>Non-renewable resources: Finite resources (fossil fuels, minerals)</li>
+                        <li>Resource management: Sustainable use and conservation</li>
+                    </ul>
+                    
+                    <h3>Environmental Issues</h3>
+                    <ul>
+                        <li>Climate change: Long-term shifts in temperature and weather patterns</li>
+                        <li>Deforestation: Loss of forest cover</li>
+                        <li>Pollution: Contamination of air, water, and soil</li>
+                        <li>Biodiversity loss: Decline in species diversity</li>
+                        <li>Desertification: Expansion of desert-like conditions</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <h4>Geography Study Tip</h4>
+                        <p>When studying geography, try to make connections between physical and human aspects. Understanding how natural features influence human activities and how humans modify their environment is key to comprehending geographic concepts.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Regional Geography</h2>
+                    <p>Regional geography examines specific areas of the world, considering their unique characteristics:</p>
+                    
+                    <h3>Continents</h3>
+                    <ul>
+                        <li>Asia: Largest continent, diverse cultures and rapidly developing economies</li>
+                        <li>Africa: Rich natural resources, diverse ecosystems, and developing nations</li>
+                        <li>North America: Developed economies, varied geography</li>
+                        <li>South America: Amazon rainforest, Andes mountains, diverse cultures</li>
+                        <li>Antarctica: Icy continent, scientific research stations</li>
+                        <li>Europe: Developed economies, political union, rich history</li>
+                        <li>Australia/Oceania: Island continent, unique ecosystems</li>
+                    </ul>
+                    
+                    <h3>Oceans</h3>
+                    <ul>
+                        <li>Pacific Ocean: Largest and deepest ocean</li>
+                        <li>Atlantic Ocean: Second largest, separates Americas from Europe/Africa</li>
+                        <li>Indian Ocean: Third largest, warmest ocean</li>
+                        <li>Southern Ocean: Surrounds Antarctica</li>
+                        <li>Arctic Ocean: Smallest and shallowest ocean</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Introduction to Geography" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Geographic Concepts</h3>
+                    <ul>
+                        <li>Location: Where things are</li>
+                        <li>Place: What a location is like</li>
+                        <li>Region: Areas with shared characteristics</li>
+                        <li>Movement: How people, goods, and ideas move</li>
+                        <li>Human-environment interaction: How humans affect the environment and vice versa</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Famous Geographers</h3>
+                    <ul>
+                        <li>Eratosthenes (276-194 BCE): Calculated Earth's circumference</li>
+                        <li>Ptolemy (100-170 CE): Created world maps</li>
+                        <li>Alexander von Humboldt (1769-1859): Father of modern geography</li>
+                        <li>Carl O. Sauer (1889-1975): Cultural geography pioneer</li>
+                        <li>David Harvey (1935-present): Critical geographer</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Geographic Careers</h3>
+                    <ul>
+                        <li>Urban planner</li>
+                        <li>Cartographer</li>
+                        <li>GIS specialist</li>
+                        <li>Environmental consultant</li>
+                        <li>Weather forecaster</li>
+                        <li>Travel writer</li>
+                        <li>Location analyst</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

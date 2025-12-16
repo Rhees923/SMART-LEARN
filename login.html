@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Learn 9</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-green: #1a5f23;
+            --secondary-green: #2e7d32;
+            --light-green: #4caf50;
+            --primary-blue: #1565c0;
+            --secondary-blue: #1e88e5;
+            --accent-yellow: #ffc107;
+            --accent-orange: #ff9800;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+            --gradient-1: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            --gradient-2: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            --login-gradient: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            --signup-gradient: linear-gradient(135deg, var(--primary-blue), var(--accent-yellow));
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --light-bg: #1a1a1a;
+            --dark-bg: #0d0d0d;
+            --text-dark: #e0e0e0;
+            --text-light: #b0b0b0;
+            --white: #121212;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: linear-gradient(45deg, #1a5f23, #1565c0, #ffc107, #ff9800);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--gradient-1);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        nav a.active {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        .theme-option.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* Login Container */
+        .login-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Login Info */
+        .login-info {
+            padding: 40px;
+        }
+
+        .login-info h2 {
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .login-info p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: var(--text-dark);
+            opacity: 0;
+            animation: fadeInLeft 0.5s forwards;
+        }
+
+        .features-list li:nth-child(1) { animation-delay: 0.1s; }
+        .features-list li:nth-child(2) { animation-delay: 0.2s; }
+        .features-list li:nth-child(3) { animation-delay: 0.3s; }
+        .features-list li:nth-child(4) { animation-delay: 0.4s; }
+        .features-list li:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .features-list i {
+            color: var(--primary-green);
+            font-size: 20px;
+            width: 30px;
+            text-align: center;
+        }
+
+        /* Login Form Container */
+        .login-form-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .login-form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--login-gradient);
+            transition: var(--transition);
+        }
+
+        .login-form-container.signup-mode::before {
+            background: var(--signup-gradient);
+        }
+
+        /* Form Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h3 {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .login-form-container.signup-mode .form-header h3 {
+            color: var(--primary-blue);
+        }
+
+        .form-header p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Form Tabs */
+        .form-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background-color: var(--light-bg);
+            padding: 5px;
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+
+        .form-tab-indicator {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            height: calc(100% - 10px);
+            width: calc(50% - 5px);
+            background-color: var(--white);
+            border-radius: calc(var(--border-radius) - 5px);
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-tab-indicator.signup {
+            transform: translateX(100%);
+        }
+
+        .form-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: calc(var(--border-radius) - 5px);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-tab.active {
+            color: var(--primary-green);
+        }
+
+        .login-form-container.signup-mode .form-tab.active {
+            color: var(--primary-blue);
+        }
+
+        /* Form Content */
+        .form-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-bg);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(26, 95, 35, 0.1);
+        }
+
+        .login-form-container.signup-mode .form-group input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.1);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .input-group i:hover {
+            color: var(--primary-green);
+        }
+
+        .login-form-container.signup-mode .input-group i:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Form Options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .remember-me label {
+            font-size: 14px;
+            color: var(--text-dark);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .forgot-password {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary-blue);
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--login-gradient);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-form-container.signup-mode .submit-btn {
+            background: var(--signup-gradient);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 35, 0.3);
+        }
+
+        .login-form-container.signup-mode .submit-btn:hover {
+            box-shadow: 0 6px 20px rgba(21, 101, 192, 0.3);
+        }
+
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--light-bg);
+        }
+
+        .divider span {
+            background-color: var(--white);
+            padding: 0 15px;
+            color: var(--text-light);
+            font-size: 14px;
+            position: relative;
+        }
+
+        /* Social Login */
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light-bg);
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            color: var(--text-dark);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            transition: left 0.3s;
+        }
+
+        .social-btn:hover::before {
+            left: 0;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-btn.google::before {
+            background-color: rgba(234, 67, 53, 0.1);
+        }
+
+        .social-btn.google:hover {
+            border-color: #ea4335;
+            color: #ea4335;
+        }
+
+        .social-btn.facebook::before {
+            background-color: rgba(24, 119, 242, 0.1);
+        }
+
+        .social-btn.facebook:hover {
+            border-color: #1877f2;
+            color: #1877f2;
+        }
+
+        /* Form Footer */
+        .form-footer {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .form-footer a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .login-form-container.signup-mode .form-footer a {
+            color: var(--primary-blue);
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Messages */
+        .error-message {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .submit-btn.loading .loading-spinner {
+            display: inline-block;
+        }
+
+        /* Footer - Removed transition */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-yellow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .login-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-form-container {
+                padding: 30px 20px;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+
+            .form-header h3 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <div class="theme-option active" id="light-theme">
+            <i class="fas fa-sun"></i>
+        </div>
+        <div class="theme-option" id="dark-theme">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">S9</div>
+                    <div class="logo-text">
+                        <h1>Smart Learn 9</h1>
+                        <p>Kerala Syllabus Hub</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="subjects.html">Subjects</a></li>
+                        <li><a href="textbooks.html">Textbooks</a></li>
+                        <li><a href="practice.html">Practice</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="container">
+            <div class="login-wrapper">
+                <div class="login-info animate__animated animate__fadeInLeft">
+                    <h2>Welcome to Smart Learn 9</h2>
+                    <p>Your gateway to excellence in Kerala Syllabus education. Join thousands of students who are already learning with us.</p>
+                    <ul class="features-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Access to all study materials</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-video"></i>
+                            <span>Interactive video lessons</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chart-line"></i>
+                            <span>Track your progress</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-trophy"></i>
+                            <span>Compete in challenges</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Personalized learning path</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="login-form-container animate__animated animate__fadeInRight">
+                    <div class="form-header">
+                        <h3>Login / Sign Up</h3>
+                        <p>Access your account to continue learning</p>
+                    </div>
+
+                    <div class="form-tabs">
+                        <div class="form-tab-indicator"></div>
+                        <button class="form-tab active" data-tab="login">Login</button>
+                        <button class="form-tab" data-tab="signup">Sign Up</button>
+                    </div>
+
+                    <div class="error-message" id="error-message">
+                        Invalid email or password. Please try again.
+                    </div>
+
+                    <div class="success-message" id="success-message">
+                        Account created successfully! Please login.
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="form-content active" id="login-form">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <div class="input-group">
+                                    <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                                    <i class="fas fa-eye" id="toggle-login-password"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-options">
+                                <div class="remember-me">
+                                    <input type="checkbox" id="remember" name="remember">
+                                    <label for="remember">Remember me</label>
+                                </div>
+                                <a href="#" class="forgot-password">Forgot Password?</a>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                Login
+                                <span class="loading-spinner"></span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Sign Up Form -->
+                    <div class="form-content" id="signup-form">
+                        <form id="signupForm">
+                            <div class="form-group">
+                                <label for="signup-name">Full Name</label>
+                                <div class="input-group">
+                                    <input type="text" id="signup-name" name="name" placeholder="Enter your full name" required>
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signup-email">Email Address</label>
+                                <div class="input-group">
+                                    <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+                                    <i class="fas fa-eye" id="toggle-signup-password"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signup-confirm">Confirm Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="signup-confirm" name="confirm" placeholder="Confirm your password" required>
+                                    <i class="fas fa-eye" id="toggle-confirm-password"></i>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                Sign Up
+                                <span class="loading-spinner"></span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="social-login">
+                        <a href="#" class="social-btn google">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </a>
+                        <a href="#" class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" id="toggle-form">Sign Up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Smart Learn 9</h3>
+                    <p>Smart Learn 9 is a comprehensive educational platform designed specifically for Kerala Syllabus students.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="subjects.html"><i class="fas fa-chevron-right"></i> Subjects</a></li>
+                        <li><a href="textbooks.html"><i class="fas fa-chevron-right"></i> Textbooks</a></li>
+                        <li><a href="practice.html"><i class="fas fa-chevron-right"></i> Practice</a></li>
+                        <li><a href="videos.html"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Smart Learn 9. All rights reserved. Designed with <i class="fas fa-heart" style="color: var(--accent-orange);"></i> for Kerala students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize theme from localStorage or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        // Update theme toggle buttons
+        if (savedTheme === 'dark') {
+            document.getElementById('light-theme').classList.remove('active');
+            document.getElementById('dark-theme').classList.add('active');
+        }
+
+        // Theme toggle functionality
+        document.getElementById('light-theme').addEventListener('click', function() {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            document.getElementById('light-theme').classList.add('active');
+            document.getElementById('dark-theme').classList.remove('active');
+        });
+
+        document.getElementById('dark-theme').addEventListener('click', function() {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            document.getElementById('dark-theme').classList.add('active');
+            document.getElementById('light-theme').classList.remove('active');
+        });
+
+        // User authentication system
+        class UserAuth {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('users')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            }
+
+            register(name, email, password) {
+                // Check if user already exists
+                if (this.users.find(user => user.email === email)) {
+                    return { success: false, message: 'Email already registered' };
+                }
+
+                // Create new user
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    password,
+                    registeredAt: new Date().toISOString(),
+                    isFirstUser: this.users.length === 0
+                };
+
+                this.users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(this.users));
+                
+                return { success: true, user: newUser };
+            }
+
+            login(email, password) {
+                const user = this.users.find(user => user.email === email && user.password === password);
+                
+                if (user) {
+                    this.currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return { success: true, user };
+                } else {
+                    return { success: false, message: 'Invalid email or password' };
+                }
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+            }
+
+            getCurrentUser() {
+                return this.currentUser;
+            }
+        }
+
+        const auth = new UserAuth();
+
+        // Form tabs with smooth color transition
+        const formTabs = document.querySelectorAll('.form-tab');
+        const formContents = document.querySelectorAll('.form-content');
+        const toggleForm = document.getElementById('toggle-form');
+        const formFooter = document.querySelector('.form-footer p');
+        const formTabIndicator = document.querySelector('.form-tab-indicator');
+        const loginFormContainer = document.querySelector('.login-form-container');
+
+        formTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // Update active tab
+                formTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update tab indicator position
+                if (tabName === 'signup') {
+                    formTabIndicator.classList.add('signup');
+                    loginFormContainer.classList.add('signup-mode');
+                } else {
+                    formTabIndicator.classList.remove('signup');
+                    loginFormContainer.classList.remove('signup-mode');
+                }
+                
+                // Update form content with animation
+                formContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabName}-form`) {
+                        setTimeout(() => {
+                            content.classList.add('active');
+                        }, 100);
+                    }
+                });
+
+                // Update footer text
+                if (tabName === 'login') {
+                    formFooter.innerHTML = 'Don\'t have an account? <a href="#" id="toggle-form">Sign Up</a>';
+                } else {
+                    formFooter.innerHTML = 'Already have an account? <a href="#" id="toggle-form">Login</a>';
+                }
+
+                // Re-attach event listener to new toggle link
+                document.getElementById('toggle-form').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const otherTab = tabName === 'login' ? 'signup' : 'login';
+                    document.querySelector(`[data-tab="${otherTab}"]`).click();
+                });
+            });
+        });
+
+        // Password visibility toggle
+        function setupPasswordToggle(toggleId, inputId) {
+            const toggle = document.getElementById(toggleId);
+            const input = document.getElementById(inputId);
+            
+            toggle.addEventListener('click', function() {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.remove('fa-eye');
+                    this.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.remove('fa-eye-slash');
+                    this.classList.add('fa-eye');
+                }
+            });
+        }
+
+        setupPasswordToggle('toggle-login-password', 'login-password');
+        setupPasswordToggle('toggle-signup-password', 'signup-password');
+        setupPasswordToggle('toggle-confirm-password', 'signup-confirm');
+
+        // Form submissions with proper authentication
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide any existing messages
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+            
+            // Get form values
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Add loading state
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Authenticate user
+                const result = auth.login(email, password);
+                
+                if (result.success) {
+                    // Check if this is first registered user (bonus eligibility)
+                    if (result.user.isFirstUser) {
+                        successMessage.textContent = 'Welcome! As our first user, you\'ve received a special bonus! Redirecting to dashboard...';
+                    } else {
+                        successMessage.textContent = 'Login successful! Redirecting to dashboard...';
+                    }
+                    successMessage.classList.add('show');
+                    
+                    // Redirect to dashboard after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    errorMessage.textContent = result.message;
+                    errorMessage.classList.add('show');
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                }
+            }, 1500);
+        });
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide any existing messages
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+            
+            // Get form values
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            // Add loading state
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Validation
+                if (!name || !email || !password || !confirm) {
+                    errorMessage.textContent = 'Please fill in all fields';
+                    errorMessage.classList.add('show');
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                if (password !== confirm) {
+                    errorMessage.textContent = 'Passwords do not match';
+                    errorMessage.classList.add('show');
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    errorMessage.textContent = 'Password must be at least 6 characters';
+                    errorMessage.classList.add('show');
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                // Register user
+                const result = auth.register(name, email, password);
+                
+                if (result.success) {
+                    if (result.user.isFirstUser) {
+                        successMessage.textContent = 'Congratulations! You\'re our first user and have received a special bonus! Please login to continue.';
+                    } else {
+                        successMessage.textContent = 'Account created successfully! Please login to continue.';
+                    }
+                    successMessage.classList.add('show');
+                    
+                    // Switch to login tab after 2 seconds
+                    setTimeout(() => {
+                        document.querySelector('[data-tab="login"]').click();
+                        // Pre-fill login form
+                        document.getElementById('login-email').value = email;
+                        document.getElementById('login-password').value = '';
+                    }, 2500);
+                } else {
+                    errorMessage.textContent = result.message;
+                    errorMessage.classList.add('show');
+                }
+                
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Social login handlers
+        document.querySelector('.social-btn.google').addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Google login clicked');
+            // Implement Google OAuth here
+            
+            // Simulate successful login
+            window.location.href = 'dashboard.html';
+        });
+
+        document.querySelector('.social-btn.facebook').addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Facebook login clicked');
+            // Implement Facebook OAuth here
+            
+            // Simulate successful login
+            window.location.href = 'dashboard.html';
+        });
+
+        // Forgot password
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Forgot password clicked');
+            // Implement forgot password functionality
+        });
+    </script>
+</body>
+</html>

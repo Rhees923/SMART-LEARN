@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textbooks - Smart Learn 9</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-green: #1a5f23;
+            --secondary-green: #2e7d32;
+            --light-green: #4caf50;
+            --primary-blue: #1565c0;
+            --secondary-blue: #1e88e5;
+            --accent-yellow: #ffc107;
+            --accent-orange: #ff9800;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+            --gradient-1: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            --gradient-2: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            --gradient-3: linear-gradient(135deg, #6a11cb, #2575fc);
+            --gradient-4: linear-gradient(135deg, #f093fb, #f5576c);
+            --gradient-5: linear-gradient(135deg, #4facfe, #00f2fe);
+            --gradient-6: linear-gradient(135deg, #43e97b, #38f9d7);
+            --gradient-7: linear-gradient(135deg, #fa709a, #fee140);
+            --gradient-8: linear-gradient(135deg, #30cfd0, #330867);
+        }
+
+        [data-theme="dark"] {
+            --light-bg: #1a1a1a;
+            --dark-bg: #0d0d0d;
+            --text-dark: #e0e0e0;
+            --text-light: #b0b0b0;
+            --white: #121212;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: linear-gradient(45deg, #1a5f23, #1565c0, #ffc107, #ff9800);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .malayalam-font {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 8px solid var(--light-bg);
+            border-top: 8px solid var(--primary-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .fab-options {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0);
+            transition: var(--transition);
+        }
+
+        .fab-options.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .fab-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .fab-option:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-customizer {
+            position: fixed;
+            top: 80px;
+            right: -300px;
+            width: 300px;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            z-index: 1000;
+            transition: right 0.3s ease;
+        }
+
+        .theme-customizer.active {
+            right: 20px;
+        }
+
+        .theme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .theme-header h3 {
+            font-size: 18px;
+            color: var(--primary-green);
+        }
+
+        .close-theme {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .theme-option {
+            margin-bottom: 15px;
+        }
+
+        .theme-option label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: var(--text-dark);
+        }
+
+        .font-size-slider {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--gradient-1);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        nav a.active {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-bg);
+            border-radius: 50px;
+            padding: 8px 15px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 3px rgba(26, 95, 35, 0.2);
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search-bar i {
+            color: var(--text-light);
+            margin-right: 8px;
+        }
+
+        .login-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .login-btn:hover {
+            background-color: var(--secondary-green);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge i {
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 350px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .notification-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .notification-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-header h3 {
+            font-size: 16px;
+            color: var(--primary-green);
+        }
+
+        .mark-all-read {
+            font-size: 12px;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .notification-item:hover {
+            background-color: var(--light-bg);
+        }
+
+        .notification-item.unread {
+            background-color: rgba(26, 95, 35, 0.05);
+        }
+
+        .notification-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.info {
+            background-color: #e3f2fd;
+            color: var(--primary-blue);
+        }
+
+        .notification-icon.success {
+            background-color: #e8f5e9;
+            color: var(--light-green);
+        }
+
+        .notification-icon.warning {
+            background-color: #fff8e1;
+            color: var(--accent-yellow);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .notification-content p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .notification-time {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .page-header {
+            background: var(--gradient-1);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 10px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--primary-green);
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-yellow);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            margin-top: 10px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .textbooks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .textbook-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .textbook-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .textbook-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .textbook-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .textbook-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .textbook-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 28px;
+            margin-right: 20px;
+        }
+
+        .textbook-title h4 {
+            font-size: 22px;
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+
+        .textbook-title p {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .textbook-description {
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .textbook-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .pdf-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pdf-btn.view {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .pdf-btn.view:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+        }
+
+        .pdf-btn.download {
+            background-color: var(--light-green);
+            color: var(--white);
+        }
+
+        .pdf-btn.download:hover {
+            background-color: #43a047;
+            transform: translateY(-3px);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 25px;
+            background-color: var(--light-bg);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .filter-tab:hover {
+            background-color: #e9ecef;
+        }
+
+        .filter-tab.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-yellow);
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-yellow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .textbooks-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--white);
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                transition: left 0.3s;
+                padding: 80px 20px 20px;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .close-menu {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .search-bar {
+                width: 100%;
+                order: 2;
+                margin-top: 10px;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .textbooks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 40px 0;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                margin: 40px 0 30px;
+            }
+
+            .filter-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .textbooks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text">Loading Smart Learn 9...</div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">S9</div>
+                    <div class="logo-text">
+                        <h1>Smart Learn 9</h1>
+                        <p>Kerala Syllabus Hub</p>
+                    </div>
+                </div>
+
+                <nav>
+                    <div class="close-menu">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="subjects.html">Subjects</a></li>
+                        <li><a href="textbooks.html" class="active">Textbooks</a></li>
+                        <li><a href="practice.html">Practice</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search for topics...">
+                    </div>
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                        <div class="notification-dropdown">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <span class="mark-all-read">Mark all as read</span>
+                            </div>
+                            <div class="notification-list">
+                                <div class="notification-item unread">
+                                    <div class="notification-icon info">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>New chapter available</h4>
+                                        <p>Chapter 5: Natural Resources is now available for study</p>
+                                        <span class="notification-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item unread">
+                                    <div class="notification-icon success">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Quiz completed</h4>
+                                        <p>You scored 85% in the Science quiz</p>
+                                        <span class="notification-time">Yesterday</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon warning">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Study reminder</h4>
+                                        <p>Don't forget to complete your daily practice</p>
+                                        <span class="notification-time">2 days ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="login-btn">Login</button>
+                    <div class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="subjects.html">Subjects</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="textbooks.html" class="active">Textbooks</a>
+            </div>
+            <h1>Digital Textbooks</h1>
+            <p>Access official Kerala syllabus textbooks in digital format</p>
+        </div>
+    </div>
+
+    <section class="textbooks-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>All Textbooks</h2>
+                <p>Browse and download official Kerala syllabus textbooks for Class 9</p>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-tab active">All</button>
+                <button class="filter-tab">Languages</button>
+                <button class="filter-tab">Science</button>
+                <button class="filter-tab">Social Science</button>
+                <button class="filter-tab">Mathematics</button>
+            </div>
+            
+            <div class="textbooks-grid">
+                <div class="textbook-card animate__animated animate__fadeIn">
+                    <div class="textbook-header">
+                        <div class="textbook-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="textbook-title">
+                            <h4>Malayalam Textbook</h4>
+                            <p>Class 9 - Part 1</p>
+                        </div>
+                    </div>
+                    <div class="textbook-description">
+                        <p>Official Kerala syllabus Malayalam textbook for Class 9 students. This textbook covers all chapters prescribed by the Kerala State Board of Education.</p>
+                    </div>
+                    <div class="textbook-actions">
+                        <a href="#" class="pdf-btn view"><i class="fas fa-eye"></i> View Online</a>
+                        <a href="#" class="pdf-btn download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                
+                <div class="textbook-card animate__animated animate__fadeIn">
+                    <div class="textbook-header">
+                        <div class="textbook-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="textbook-title">
+                            <h4>Malayalam Textbook</h4>
+                            <p>Class 9 - Part 2</p>
+                        </div>
+                    </div>
+                    <div class="textbook-description">
+                        <p>Official Kerala syllabus Malayalam textbook for Class 9 students. This textbook covers all chapters prescribed by the Kerala State Board of Education.</p>
+                    </div>
+                    <div class="textbook-actions">
+                        <a href="#" class="pdf-btn view"><i class="fas fa-eye"></i> View Online</a>
+                        <a href="#" class="pdf-btn download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                
+                <div class="textbook-card animate__animated animate__fadeIn">
+                    <div class="textbook-header">
+                        <div class="textbook-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="textbook-title">
+                            <h4>English Textbook</h4>
+                            <p>Class 9</p>
+                        </div>
+                    </div>
+                    <div class="textbook-description">
+                        <p>Official Kerala syllabus English textbook for Class 9 students. This textbook follows the curriculum prescribed by the Kerala State Board of Education.</p>
+                    </div>
+                    <div class="textbook-actions">
+                        <a href="#" class="pdf-btn view"><i class="fas fa-eye"></i> View Online</a>
+                        <a href="#" class="pdf-btn download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                
+                <div class="textbook-card animate__animated animate__fadeIn">
+                    <div class="textbook-header">
+                        <div class="textbook-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="textbook-title">
+                            <h4>Mathematics Textbook</h4>
+                            <p>Class 9</p>
+                        </div>
+                    </div>
+                    <div class="textbook-description">
+                        <p>Official Kerala syllabus Mathematics textbook for Class 9 students. This textbook includes all chapters with detailed explanations and practice exercises.</p>
+                    </div>
+                    <div class="textbook-actions">
+                        <a href="#" class="pdf-btn view"><i class="fas fa-eye"></i> View Online</a>
+                        <a href="#" class="pdf-btn download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                
+                <div class="textbook-card animate__animated animate__fadeIn">
+                    <div class="textbook-header">
+                        <div class="textbook-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="textbook-title">
+                            <h4>Science Textbook</h4>
+                            <p>Class 9</p>
+                        </div>
+                    </div>
+                    <div class="textbook-description">
+                        <p>Official Kerala syllabus Science textbook for Class 9 students. This textbook covers Physics, Chemistry, and Biology with detailed explanations and diagrams.</p>
+                    </div>
+                    <div class="textbook-actions">
+                        <a href="#" class="pdf-btn view"><i class="fas fa-eye"></i> View Online</a>
+                        <a href="#" class="pdf-btn download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                
+                <div class="textbook-card animate__animated animate__fadeIn">
+                    <div class="textbook-header">
+                        <div class="textbook-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="textbook-title">
+                            <h4>Social Science Textbook</h4>
+                            <p>Class 9</p>
+                        </div>
+                    </div>
+                    <div class="textbook-description">
+                        <p>Official Kerala syllabus Social Science textbook for Class 9 students. This textbook covers History, Geography, and Civics with detailed explanations.</p>
+                    </div>
+                    <div class="textbook-actions">
+                        <a href="#" class="pdf-btn view"><i class="fas fa-eye"></i> View Online</a>
+                        <a href="#" class="pdf-btn download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Smart Learn 9</h3>
+                    <p>Smart Learn 9 is a comprehensive online learning platform for Kerala Class 9 students, offering interactive lessons, practice materials, and assessments aligned with the state syllabus.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="subjects.html"><i class="fas fa-chevron-right"></i> Subjects</a></li>
+                        <li><a href="textbooks.html"><i class="fas fa-chevron-right"></i> Textbooks</a></li>
+                        <li><a href="practice.html"><i class="fas fa-chevron-right"></i> Practice</a></li>
+                        <li><a href="videos.html"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                        <li><a href="tools.html"><i class="fas fa-chevron-right"></i> Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates and learning resources.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Smart Learn 9. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-red);"></i> for Kerala students</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-container">
+        <div class="fab-options">
+            <div class="fab-option" id="theme-toggle">
+                <i class="fas fa-palette"></i>
+            </div>
+            <div class="fab-option" id="font-size-toggle">
+                <i class="fas fa-text-height"></i>
+            </div>
+            <div class="fab-option" id="help-toggle">
+                <i class="fas fa-question"></i>
+            </div>
+        </div>
+        <div class="fab" id="fab-main">
+            <i class="fas fa-plus"></i>
+        </div>
+    </div>
+
+    <div class="theme-customizer">
+        <div class="theme-header">
+            <h3>Customize Theme</h3>
+            <button class="close-theme">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="theme-option">
+            <label>Color Scheme</label>
+            <div class="color-options">
+                <div class="color-option active" style="background: var(--gradient-1);"></div>
+                <div class="color-option" style="background: var(--gradient-2);"></div>
+                <div class="color-option" style="background: var(--gradient-3);"></div>
+                <div class="color-option" style="background: var(--gradient-4);"></div>
+                <div class="color-option" style="background: var(--gradient-5);"></div>
+                <div class="color-option" style="background: var(--gradient-6);"></div>
+                <div class="color-option" style="background: var(--gradient-7);"></div>
+                <div class="color-option" style="background: var(--gradient-8);"></div>
+            </div>
+        </div>
+        <div class="theme-option">
+            <label>Font Size</label>
+            <input type="range" min="14" max="20" value="16" class="font-size-slider">
+        </div>
+        <div class="theme-option">
+            <label>Dark Mode</label>
+            <div class="toggle-switch">
+                <input type="checkbox" id="dark-mode-toggle">
+                <label for="dark-mode-toggle"></label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const closeMenuBtn = document.querySelector('.close-menu');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            nav.classList.remove('active');
+        });
+
+        const notificationBadge = document.querySelector('.notification-badge');
+        const notificationDropdown = document.querySelector('.notification-dropdown');
+
+        notificationBadge.addEventListener('click', () => {
+            notificationDropdown.classList.toggle('active');
+        });
+
+        const markAllRead = document.querySelector('.mark-all-read');
+        const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+
+        markAllRead.addEventListener('click', () => {
+            unreadNotifications.forEach(notification => {
+                notification.classList.remove('unread');
+            });
+        });
+
+        const filterTabs = document.querySelectorAll('.filter-tab');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach(otherTab => {
+                    otherTab.classList.remove('active');
+                });
+                
+                tab.classList.add('active');
+            });
+        });
+
+        const fabMain = document.getElementById('fab-main');
+        const fabOptions = document.querySelector('.fab-options');
+        const themeToggle = document.getElementById('theme-toggle');
+        const fontSizeToggle = document.getElementById('font-size-toggle');
+        const helpToggle = document.getElementById('help-toggle');
+        const themeCustomizer = document.querySelector('.theme-customizer');
+        const closeTheme = document.querySelector('.close-theme');
+
+        fabMain.addEventListener('click', () => {
+            fabOptions.classList.toggle('active');
+            fabMain.querySelector('i').classList.toggle('fa-plus');
+            fabMain.querySelector('i').classList.toggle('fa-times');
+        });
+
+        themeToggle.addEventListener('click', () => {
+            themeCustomizer.classList.add('active');
+            fabOptions.classList.remove('active');
+            fabMain.querySelector('i').classList.add('fa-plus');
+            fabMain.querySelector('i').classList.remove('fa-times');
+        });
+
+        closeTheme.addEventListener('click', () => {
+            themeCustomizer.classList.remove('active');
+        });
+
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+
+        darkModeToggle.addEventListener('change', () => {
+            if (darkModeToggle.checked) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+
+        const fontSizeSlider = document.querySelector('.font-size-slider');
+
+        fontSizeSlider.addEventListener('input', () => {
+            const fontSize = fontSizeSlider.value;
+            document.documentElement.style.setProperty('--base-font-size', `${fontSize}px`);
+            document.body.style.fontSize = `${fontSize}px`;
+        });
+        
+        const colorOptions = document.querySelectorAll('.color-option');
+
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                colorOptions.forEach(otherOption => {
+                    otherOption.classList.remove('active');
+                });
+                
+                option.classList.add('active');
+                
+                // Apply the selected color scheme
+                const gradient = option.style.background;
+                document.documentElement.style.setProperty('--primary-gradient', gradient);
+            });
+        });
+
+        // PDF buttons functionality
+        const pdfBtns = document.querySelectorAll('.pdf-btn');
+        
+        pdfBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Get the action type (view or download)
+                const actionType = btn.classList.contains('view') ? 'view' : 'download';
+                
+                // Get the textbook title
+                const textbookCard = btn.closest('.textbook-card');
+                const textbookTitle = textbookCard.querySelector('.textbook-title h4').textContent;
+                
+                // In a real implementation, this would open or download the PDF
+                alert(`${actionType.charAt(0).toUpperCase() + actionType.slice(1)}ing "${textbookTitle}" in a full implementation`);
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-bar input');
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm) {
+                    // In a real implementation, this would perform a search
+                    alert(`Searching for "${searchTerm}" in a full implementation`);
+                }
+            }
+        });
+
+        // Login button functionality
+        const loginBtn = document.querySelector('.login-btn');
+        
+        loginBtn.addEventListener('click', () => {
+            // In a real implementation, this would open a login modal or navigate to login page
+            alert('Login page would open here in a full implementation');
+        });
+
+        // Help button functionality
+        helpToggle.addEventListener('click', () => {
+            // In a real implementation, this would open a help modal or navigate to help page
+            alert('Help page would open here in a full implementation');
+            fabOptions.classList.remove('active');
+            fabMain.querySelector('i').classList.add('fa-plus');
+            fabMain.querySelector('i').classList.remove('fa-times');
+        });
+
+        // Font size toggle functionality
+        fontSizeToggle.addEventListener('click', () => {
+            // In a real implementation, this would open a font size modal
+            alert('Font size settings would open here in a full implementation');
+            fabOptions.classList.remove('active');
+            fabMain.querySelector('i').classList.add('fa-plus');
+            fabMain.querySelector('i').classList.remove('fa-times');
+        });
+    </script>
+</body>
+</html>

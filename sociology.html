@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociology - Social Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-card ul li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .image-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .video-container {
+            margin: 1.5rem 0;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .socio-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .socio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .socio-header {
+            background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .socio-header i {
+            font-size: 1.5rem;
+        }
+
+        .socio-header h3 {
+            margin: 0;
+        }
+
+        .socio-content {
+            padding: 1.5rem;
+        }
+
+        .socio-content h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="Social-Science.html">Social Science</a> > Sociology
+        </div>
+        
+        <h1 class="page-title">Sociology</h1>
+        
+        <div class="content-container">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Introduction to Sociology</h2>
+                    <p>Sociology is the scientific study of society, social relationships, and social institutions. It examines how people behave in groups, how societies develop and change, and how social structures influence individual behavior. Sociology helps us understand the complex web of human relationships and patterns that shape our daily lives.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/sociology/800/400.jpg" alt="Social Interaction">
+                        <p class="image-caption">Social interactions form the foundation of sociological study</p>
+                    </div>
+                </div>
+                
+                <div class="socio-card">
+                    <div class="socio-header">
+                        <i class="fas fa-users"></i>
+                        <h3>Social Structures</h3>
+                    </div>
+                    <div class="socio-content">
+                        <p>Social structures are the organized patterns of social relationships and institutions that shape society:</p>
+                        
+                        <h4>Family</h4>
+                        <ul>
+                            <li>Primary social unit for raising children</li>
+                            <li>Transmits cultural values and norms</li>
+                            <li>Provides emotional and economic support</li>
+                            <li>Varies across cultures (nuclear, extended, single-parent)</li>
+                        </ul>
+                        
+                        <h4>Education</h4>
+                        <ul>
+                            <li>Formal institution for knowledge transmission</li>
+                            <li>Socializes individuals into societal roles</li>
+                            <li>Creates social mobility opportunities</li>
+                            <li>Reproduces social inequalities</li>
+                        </ul>
+                        
+                        <h4>Religion</h4>
+                        <ul>
+                            <li>Provides meaning and purpose</li>
+                            <li>Creates social cohesion</li>
+                            <li>Regulates moral behavior</li>
+                            <li>Can unite or divide societies</li>
+                        </ul>
+                        
+                        <h4>Economy</h4>
+                        <ul>
+                            <li>Organizes production and distribution</li>
+                            <li>Creates social classes and stratification</li>
+                            <li>Influences work patterns and lifestyles</li>
+                            <li>Connects global societies through trade</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="socio-card">
+                    <div class="socio-header">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>Social Stratification</h3>
+                    </div>
+                    <div class="socio-content">
+                        <p>Social stratification refers to the hierarchical arrangement of individuals in society:</p>
+                        
+                        <h4>Social Class</h4>
+                        <ul>
+                            <li>Based on economic position and wealth</li>
+                            <li>Upper class: Significant wealth and influence</li>
+                            <li>Middle class: Comfortable lifestyle, professional jobs</li>
+                            <li>Working class: Manual labor, lower income</li>
+                            <li>Underclass: Poverty, limited opportunities</li>
+                        </ul>
+                        
+                        <h4>Race and Ethnicity</h4>
+                        <ul>
+                            <li>Socially constructed categories</li>
+                            <li>Often determine life opportunities</li>
+                            <li>Lead to discrimination and inequality</li>
+                            <li>Shape cultural identity and belonging</li>
+                        </ul>
+                        
+                        <h4>Gender</h4>
+                        <ul>
+                            <li>Socially constructed roles and expectations</li>
+                            <li>Create gender inequality</li>
+                            <li>Influence career and family choices</li>
+                            <li>Changing with feminist movements</li>
+                        </ul>
+                        
+                        <h4>Age</h4>
+                        <ul>
+                            <li>Creates age-based social categories</li>
+                            <li>Determines social roles and expectations</li>
+                            <li>Leads to age discrimination</li>
+                            <li>Shapes life course and opportunities</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="socio-card">
+                    <div class="socio-header">
+                        <i class="fas fa-microscope"></i>
+                        <h3>Sociological Theories</h3>
+                    </div>
+                    <div class="socio-content">
+                        <p>Sociological theories provide frameworks for understanding social phenomena:</p>
+                        
+                        <h4>Functionalism</h4>
+                        <ul>
+                            <li>Society as a system of interconnected parts</li>
+                            <li>Each part serves a function for stability</li>
+                            <li>Social change is evolutionary</li>
+                            <li>Focuses on social order and consensus</li>
+                        </ul>
+                        
+                        <h4>Conflict Theory</h4>
+                        <ul>
+                            <li>Society characterized by competition</li>
+                            <li>Resources are unequally distributed</li>
+                            <li>Power maintains social inequality</li>
+                            <li>Social change comes from conflict</li>
+                        </ul>
+                        
+                        <h4>Symbolic Interactionism</h4>
+                        <ul>
+                            <li>Focuses on face-to-face interactions</li>
+                            <li>Society created through shared meanings</li>
+                            <li>People actively construct reality</li>
+                            <li>Studies symbols and communication</li>
+                        </ul>
+                        
+                        <h4>Feminist Theory</h4>
+                        <ul>
+                            <li>Examines gender inequality</li>
+                            <li>Challenges male-dominated perspectives</li>
+                            <li>Advocates for gender equality</li>
+                            <li>Intersectionality: Multiple oppressions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Social Institutions</h2>
+                    <p>Social institutions are organized patterns of behavior that fulfill society's basic needs:</p>
+                    
+                    <h3>Government and Politics</h3>
+                    <ul>
+                        <li>Maintains social order</li>
+                        <li>Creates and enforces laws</li>
+                        <li>Provides public services</li>
+                        <li>Represents collective interests</li>
+                    </ul>
+                    
+                    <h3>Healthcare</h3>
+                    <ul>
+                        <li>Treats illness and injury</li>
+                        <li>Promotes public health</li>
+                        <li>Reflects social inequalities</li>
+                        <li>Shapes life expectancy</li>
+                    </ul>
+                    
+                    <h3>Media</h3>
+                    <ul>
+                        <li>Distributes information and entertainment</li>
+                        <li>Shapes public opinion</li>
+                        <li>Creates cultural trends</li>
+                        <li>Can challenge or maintain status quo</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <h4>Sociology Study Tip</h4>
+                        <p>When studying sociology, practice the sociological imagination - connecting personal experiences to larger social forces. Understanding how individual lives are shaped by social structures is key to sociological thinking.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Social Change</h2>
+                    <p>Social change refers to the transformation of social structures and cultural patterns over time:</p>
+                    
+                    <h3>Causes of Social Change</h3>
+                    <ul>
+                        <li>Technology: New tools and methods</li>
+                        <li>Demographics: Population changes</li>
+                        <li>Social movements: Collective action for change</li>
+                        <li>Environmental factors: Climate change, disasters</li>
+                        <li>Economic factors: Globalization, inequality</li>
+                    </ul>
+                    
+                    <h3>Types of Social Change</h3>
+                    <ul>
+                        <li>Evolutionary: Gradual, adaptive change</li>
+                        <li>Revolutionary: Rapid, fundamental transformation</li>
+                        <li>Reform: Improvement within existing system</li>
+                        <li>Cyclical: Patterns of rise and decline</li>
+                    </ul>
+                    
+                    <h3>Modern Social Changes</h3>
+                    <ul>
+                        <li>Digital revolution: Internet and social media</li>
+                        <li>Globalization: Increased interconnectedness</li>
+                        <li>Changing family structures: Diverse forms</li>
+                        <li>Gender role transformation: Greater equality</li>
+                        <li>Racial and ethnic awareness: Social justice movements</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Introduction to Sociology" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Famous Sociologists</h3>
+                    <ul>
+                        <li>Émile Durkheim (1858-1917)</li>
+                        <li>Karl Marx (1818-1883)</li>
+                        <li>Max Weber (1864-1920)</li>
+                        <li>W.E.B. Du Bois (1868-1963)</li>
+                        <li>Jane Addams (1860-1935)</li>
+                        <li>Pierre Bourdieu (1930-2002)</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Sociological Methods</h3>
+                    <ul>
+                        <li>Surveys and questionnaires</li>
+                        <li>Interviews and focus groups</li>
+                        <li>Participant observation</li>
+                        <li>Statistical analysis</li>
+                        <li>Comparative studies</li>
+                        <li>Historical analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Sociology Careers</h3>
+                    <ul>
+                        <li>Social worker</li>
+                        <li>Market researcher</li>
+                        <li>Policy analyst</li>
+                        <li>Community organizer</li>
+                        <li>Human resources specialist</li>
+                        <li>Urban planner</li>
+                        <li>Journalist</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

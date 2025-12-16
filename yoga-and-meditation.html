@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga and Meditation - Physical Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-card ul li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .image-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .video-container {
+            margin: 1.5rem 0;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .yoga-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .yoga-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .yoga-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .yoga-header i {
+            font-size: 1.5rem;
+        }
+
+        .yoga-header h3 {
+            margin: 0;
+        }
+
+        .yoga-content {
+            padding: 1.5rem;
+        }
+
+        .yoga-content h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="Physical-Education.html">Physical Education</a> > Yoga and Meditation
+        </div>
+        
+        <h1 class="page-title">Yoga and Meditation</h1>
+        
+        <div class="content-container">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Introduction to Yoga and Meditation</h2>
+                    <p>Yoga and meditation are ancient practices that promote physical, mental, and spiritual well-being. Yoga combines physical postures, breathing techniques, and meditation to improve flexibility, strength, and relaxation. Meditation focuses on training attention and awareness to achieve mental clarity and emotional calm.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/yogameditation/800/400.jpg" alt="Yoga and Meditation">
+                        <p class="image-caption">A person practicing yoga in a peaceful setting</p>
+                    </div>
+                </div>
+                
+                <div class="yoga-card">
+                    <div class="yoga-header">
+                        <i class="fas fa-spa"></i>
+                        <h3>Types of Yoga</h3>
+                    </div>
+                    <div class="yoga-content">
+                        <p>There are many different styles of yoga, each with its own focus and approach:</p>
+                        
+                        <h4>Hatha Yoga</h4>
+                        <p>A gentle style focusing on basic postures and breathing. Ideal for beginners.</p>
+                        
+                        <h4>Vinyasa Yoga</h4>
+                        <p>A flowing style that links breath with movement in a continuous sequence.</p>
+                        
+                        <h4>Ashtanga Yoga</h4>
+                        <p>A rigorous style following a specific sequence of postures with synchronized breathing.</p>
+                        
+                        <h4>Iyengar Yoga</h4>
+                        <p>Precise alignment-focused yoga using props to support the body in postures.</p>
+                        
+                        <h4>Bikram Yoga</h4>
+                        <p>Practiced in a heated room (105°F/40°C) with 26 specific postures and two breathing exercises.</p>
+                        
+                        <h4>Restorative Yoga</h4>
+                        <p>A gentle, relaxing style using props to support the body in passive postures for extended periods.</p>
+                    </div>
+                </div>
+                
+                <div class="yoga-card">
+                    <div class="yoga-header">
+                        <i class="fas fa-wind"></i>
+                        <h3>Breathing Techniques (Pranayama)</h3>
+                    </div>
+                    <div class="yoga-content">
+                        <p>Pranayama is the practice of breath control in yoga. These techniques help balance the body, mind, and emotions:</p>
+                        
+                        <h4>Diaphragmatic Breathing</h4>
+                        <p>Deep breathing using the diaphragm to maximize oxygen intake and promote relaxation.</p>
+                        
+                        <h4>Alternate Nostril Breathing (Nadi Shodhana)</h4>
+                        <p>Alternating breath between left and right nostrils to balance the nervous system.</p>
+                        
+                        <h4>Victorious Breath (Ujjayi)</h4>
+                        <p>Creating a gentle ocean sound in the back of the throat while breathing to focus the mind.</p>
+                        
+                        <h4>Skull Shining Breath (Kapalabhati)</h4>
+                        <p>A cleansing technique involving forceful exhalations and passive inhalations.</p>
+                        
+                        <h4>Bee Breath (Bhramari)</h4>
+                        <p>Creating a humming sound during exhalation to calm the mind and relieve tension.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Common Yoga Poses</h2>
+                    <p>Yoga poses, or asanas, are designed to improve strength, flexibility, and balance:</p>
+                    
+                    <h3>Standing Poses</h3>
+                    <ul>
+                        <li>Mountain Pose (Tadasana)</li>
+                        <li>Warrior I (Virabhadrasana I)</li>
+                        <li>Warrior II (Virabhadrasana II)</li>
+                        <li>Triangle Pose (Trikonasana)</li>
+                        <li>Tree Pose (Vrksasana)</li>
+                    </ul>
+                    
+                    <h3>Seated Poses</h3>
+                    <ul>
+                        <li>Easy Pose (Sukhasana)</li>
+                        <li>Lotus Pose (Padmasana)</li>
+                        <li>Seated Forward Bend (Paschimottanasana)</li>
+                        <li>Bound Angle Pose (Baddha Konasana)</li>
+                        <li>Staff Pose (Dandasana)</li>
+                    </ul>
+                    
+                    <h3>Backbends</h3>
+                    <ul>
+                        <li>Cobra Pose (Bhujangasana)</li>
+                        <li>Upward-Facing Dog (Urdhva Mukha Svanasana)</li>
+                        <li>Bridge Pose (Setu Bandha Sarvangasana)</li>
+                        <li>Wheel Pose (Urdhva Dhanurasana)</li>
+                    </ul>
+                    
+                    <h3>Relaxation Poses</h3>
+                    <ul>
+                        <li>Child's Pose (Balasana)</li>
+                        <li>Corpse Pose (Savasana)</li>
+                        <li>Legs-Up-The-Wall (Viparita Karani)</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Meditation Practices</h2>
+                    <p>Meditation is a practice that trains attention and awareness to achieve mental clarity and emotional calm:</p>
+                    
+                    <h3>Mindfulness Meditation</h3>
+                    <ul>
+                        <li>Focus on the present moment without judgment</li>
+                        <li>Pay attention to breath, bodily sensations, thoughts, and emotions</li>
+                        <li>Practice observing experiences without reacting to them</li>
+                    </ul>
+                    
+                    <h3>Loving-Kindness Meditation</h3>
+                    <ul>
+                        <li>Develop feelings of compassion and kindness toward yourself and others</li>
+                        <li>Repeat phrases of well-wishing for yourself, loved ones, neutral people, and difficult people</li>
+                        <li>Cultivate empathy and positive emotions</li>
+                    </ul>
+                    
+                    <h3>Body Scan Meditation</h3>
+                    <ul>
+                        <li>Systematically focus attention on different parts of the body</li>
+                        <li>Notice sensations without judgment</li>
+                        <li>Develop body awareness and release tension</li>
+                    </ul>
+                    
+                    <h3>Walking Meditation</h3>
+                    <ul>
+                        <li>Practice mindfulness while walking slowly</li>
+                        <li>Focus on the sensation of movement and contact with the ground</li>
+                        <li>Combine physical activity with mental awareness</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <h4>Meditation Tip</h4>
+                        <p>Start with just 5-10 minutes of meditation daily and gradually increase the duration. Consistency is more important than length of practice. Find a quiet space where you won't be disturbed and sit in a comfortable position.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Benefits of Yoga and Meditation</h2>
+                    <p>Regular practice of yoga and meditation offers numerous physical, mental, and emotional benefits:</p>
+                    
+                    <h3>Physical Benefits</h3>
+                    <ul>
+                        <li>Improved flexibility and range of motion</li>
+                        <li>Increased muscle strength and tone</li>
+                        <li>Better posture and balance</li>
+                        <li>Enhanced respiratory function</li>
+                        <li>Lower blood pressure and improved heart health</li>
+                        <li>Reduced chronic pain</li>
+                        <li>Better sleep quality</li>
+                    </ul>
+                    
+                    <h3>Mental Benefits</h3>
+                    <ul>
+                        <li>Reduced stress and anxiety</li>
+                        <li>Improved focus and concentration</li>
+                        <li>Enhanced memory and cognitive function</li>
+                        <li>Greater emotional regulation</li>
+                        <li>Increased self-awareness</li>
+                        <li>Improved mood and reduced symptoms of depression</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Yoga and Meditation Benefits" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Getting Started with Yoga and Meditation</h2>
+                    <p>Starting a yoga and meditation practice is simple and accessible to everyone:</p>
+                    
+                    <h3>Setting Up Your Space</h3>
+                    <ul>
+                        <li>Find a quiet, comfortable space with enough room to move</li>
+                        <li>Ensure good ventilation and natural light if possible</li>
+                        <li>Consider using a yoga mat for comfort and stability</li>
+                        <li>Have props like blocks, straps, and blankets available</li>
+                    </ul>
+                    
+                    <h3>Choosing a Practice Style</h3>
+                    <ul>
+                        <li>Consider your fitness level and physical limitations</li>
+                        <li>Think about your goals (flexibility, strength, relaxation, etc.)</li>
+                        <li>Try different styles to find what resonates with you</li>
+                        <li>Start with beginner classes or online tutorials</li>
+                    </ul>
+                    
+                    <h3>Establishing a Routine</h3>
+                    <ul>
+                        <li>Set a regular time for practice, ideally the same time each day</li>
+                        <li>Start with shorter sessions (15-20 minutes) and gradually increase</li>
+                        <li>Be patient with yourself and avoid comparing your progress to others</li>
+                        <li>Consider joining a class or finding a qualified teacher for guidance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Yoga Equipment</h3>
+                    <ul>
+                        <li>Yoga mat</li>
+                        <li>Yoga blocks</li>
+                        <li>Yoga strap</li>
+                        <li>Bolster</li>
+                        <li>Yoga blanket</li>
+                        <li>Meditation cushion</li>
+                        <li>Yoga towel</li>
+                        <li>Yoga wheels</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Best Times to Practice</h3>
+                    <ul>
+                        <li>Early morning (before breakfast)</li>
+                        <li>Early evening (before dinner)</li>
+                        <li>Avoid practicing immediately after meals</li>
+                        <li>Choose a time when you won't be interrupted</li>
+                        <li>Consistency matters more than the specific time</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Common Yoga Terms</h3>
+                    <ul>
+                        <li>Asana - Physical posture</li>
+                        <li>Pranayama - Breath control</li>
+                        <li>Dhyana - Meditation</li>
+                        <li>Namaste - A greeting meaning "I bow to you"</li>
+                        <li>Om - A sacred sound and spiritual symbol</li>
+                        <li>Chakra - Energy centers in the body</li>
+                        <li>Shanti - Peace</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

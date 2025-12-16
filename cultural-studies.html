@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Studies - Social Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-card ul li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .image-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .video-container {
+            margin: 1.5rem 0;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .cultural-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .cultural-header {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cultural-header i {
+            font-size: 1.5rem;
+        }
+
+        .cultural-header h3 {
+            margin: 0;
+        }
+
+        .cultural-content {
+            padding: 1.5rem;
+        }
+
+        .cultural-content h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="Social-Science.html">Social Science</a> > Cultural Studies
+        </div>
+        
+        <h1 class="page-title">Cultural Studies</h1>
+        
+        <div class="content-container">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Introduction to Cultural Studies</h2>
+                    <p>Cultural Studies is an interdisciplinary field examining how culture is created, transformed, and expressed. It explores diverse cultural practices, beliefs, and representations across different societies and historical periods. Understanding cultural studies helps us appreciate diversity, challenge stereotypes, and recognize the influence of culture on identity and social structures.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/culturalstudies/800/400.jpg" alt="Cultural Diversity">
+                        <p class="image-caption">Cultural diversity expressed through traditional celebrations</p>
+                    </div>
+                </div>
+                
+                <div class="cultural-card">
+                    <div class="cultural-header">
+                        <i class="fas fa-globe-asia"></i>
+                        <h3>Cultural Identity</h3>
+                    </div>
+                    <div class="cultural-content">
+                        <p>Cultural identity refers to the sense of belonging to a particular group based on shared characteristics:</p>
+                        
+                        <h4>Elements of Cultural Identity</h4>
+                        <ul>
+                            <li>Language: Communication system that shapes thought</li>
+                            <li>Religion: Beliefs and practices that provide meaning</li>
+                            <li>Traditions: Customs passed through generations</li>
+                            <li>Values: Principles considered important in a culture</li>
+                            <li>Symbols: Objects or images representing cultural ideas</li>
+                        </ul>
+                        
+                        <h4>Identity Formation</h4>
+                        <ul>
+                            <li>Socialization: Process of learning cultural norms</li>
+                            <li>Rituals: Ceremonies reinforcing group identity</li>
+                            <li>Shared history: Collective experiences and memories</li>
+                            <li>Self-perception: How individuals see themselves in relation to their culture</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="cultural-card">
+                    <div class="cultural-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Cultural Expression</h3>
+                    </div>
+                    <div class="cultural-content">
+                        <p>Cultures express themselves through various forms of art and communication:</p>
+                        
+                        <h4>Visual Arts</h4>
+                        <ul>
+                            <li>Painting: Visual representation using color and form</li>
+                            <li>Sculpture: Three-dimensional artistic creation</li>
+                            <li>Architecture: Design and construction of buildings</li>
+                            <li>Crafts: Traditional artistic skills and products</li>
+                        </ul>
+                        
+                        <h4>Performing Arts</h4>
+                        <ul>
+                            <li>Music: Organized sound creating emotional response</li>
+                            <li>Dance: Movement as expression of ideas and emotions</li>
+                            <li>Theater: Live performance of dramatic works</li>
+                            <li>Film: Visual storytelling through moving images</li>
+                        </ul>
+                        
+                        <h4>Literature</h4>
+                        <ul>
+                            <li>Oral traditions: Stories passed through generations</li>
+                            <li>Written works: Novels, poetry, essays</li>
+                            <li>Folktales and myths: Cultural narratives explaining world</li>
+                            <li>Contemporary forms: Digital and multimedia expression</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="cultural-card">
+                    <div class="cultural-header">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>Cultural Interaction</h3>
+                    </div>
+                    <div class="cultural-content">
+                        <p>Cultures interact through various processes of exchange and influence:</p>
+                        
+                        <h4>Cultural Diffusion</h4>
+                        <ul>
+                            <li>Trade: Exchange of goods and ideas</li>
+                            <li>Migration: Movement of people bringing cultural practices</li>
+                            <li>Conquest: Imposition of one culture on another</li>
+                            <li>Technology: Communication tools enabling cultural exchange</li>
+                        </ul>
+                        
+                        <h4>Cultural Appropriation vs. Appreciation</h4>
+                        <ul>
+                            <li>Appropriation: Taking elements without understanding or respect</li>
+                            <li>Appreciation: Respectful engagement with other cultures</li>
+                            <li>Power dynamics: Historical context of cultural exchange</li>
+                            <li>Authenticity: Questions about who represents culture</li>
+                        </ul>
+                        
+                        <h4>Globalization and Culture</h4>
+                        <ul>
+                            <li>Cultural homogenization: Similarity across global cultures</li>
+                            <li>Cultural hybridization: Blending of different cultural elements</li>
+                            <li>Resistance: Movements preserving local cultures</li>
+                            <li>Digital culture: Online communities and expressions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Cultural Analysis</h2>
+                    <p>Cultural studies employs various approaches to analyze cultural phenomena:</p>
+                    
+                    <h3>Semiotics</h3>
+                    <ul>
+                        <li>Signs and symbols: How meaning is created</li>
+                        <li>Language analysis: How words and images communicate</li>
+                        <li>Media representation: How culture is portrayed</li>
+                        <li>Consumer culture: Meaning in products and advertising</li>
+                    </ul>
+                    
+                    <h3>Postcolonial Theory</h3>
+                    <ul>
+                        <li>Colonial impact: Effects of colonization on cultures</li>
+                        <li>Subaltern voices: Perspectives of marginalized groups</li>
+                        <li>Cultural resistance: Responses to colonial domination</li>
+                        <li>Hybridity: Mixed identities in postcolonial contexts</li>
+                    </ul>
+                    
+                    <h3>Intersectionality</h3>
+                    <ul>
+                        <li>Multiple identities: How race, gender, class, etc. intersect</li>
+                        <li>Power structures: Systems of oppression and privilege</li>
+                        <li>Lived experience: Complex realities of individuals</li>
+                        <li>Social justice: Addressing multiple forms of inequality</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <h4>Cultural Studies Tip</h4>
+                        <p>When studying cultures, avoid essentialism - the belief that cultures have fixed, unchanging characteristics. Cultures are dynamic, diverse, and contain internal variations. Practice cultural relativism by understanding cultural practices in their own context.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Contemporary Cultural Issues</h2>
+                    <p>Modern societies face complex cultural challenges and transformations:</p>
+                    
+                    <h3>Identity in a Globalized World</h3>
+                    <ul>
+                        <li>Digital identities: Online self-presentation and communities</li>
+                        <li>Transnational identities: Belonging across national boundaries</li>
+                        <li>Diaspora experiences: Living away from cultural homeland</li>
+                        <li>Mixed heritage: Navigating multiple cultural backgrounds</li>
+                    </ul>
+                    
+                    <h3>Cultural Preservation and Change</h3>
+                    <ul>
+                        <li>Intangible heritage: Preserving practices and knowledge</li>
+                        <li>Cultural revival: Renewal of traditional practices</li>
+                        <li>Museums and archives: Protecting cultural artifacts</li>
+                        <li>Living cultures: Balancing preservation with evolution</li>
+                    </ul>
+                    
+                    <h3>Media and Cultural Representation</h3>
+                    <ul>
+                        <li>Stereotypes: Simplified and often inaccurate portrayals</li>
+                        <li>Representation: Who gets to tell their story and how</li>
+                        <li>Cultural production: Creating content from specific perspectives</li>
+                        <li>Social media: New platforms for cultural expression</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Introduction to Cultural Studies" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Cultural Theorists</h3>
+                    <ul>
+                        <li>Stuart Hall (1932-2014)</li>
+                        <li>Edward Said (1935-2003)</li>
+                        <li>Homi Bhabha (1949-present)</li>
+                        <li>Gayatri Spivak (1942-present)</li>
+                        <li>Bell Hooks (1952-2021)</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Cultural Research Methods</h3>
+                    <ul>
+                        <li>Ethnography</li>
+                        <li>Textual analysis</li>
+                        <li>Visual analysis</li>
+                        <li>Oral histories</li>
+                        <li>Participant observation</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Cultural Careers</h3>
+                    <ul>
+                        <li>Museum curator</li>
+                        <li>Cultural advisor</li>
+                        <li>Diversity and inclusion specialist</li>
+                        <li>Media analyst</li>
+                        <li>Community outreach coordinator</li>
+                        <li>Cultural tourism guide</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

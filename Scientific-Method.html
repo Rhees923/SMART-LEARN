@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Method - Explore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e67e22;
+            --secondary-color: #d35400;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --hover-color: #f0f0f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-bg: #fff;
+            --footer-bg: #f1f1f1;
+            --nav-link-color: #333;
+            --toggle-bg: #ddd;
+            --toggle-slider: #fff;
+            --accent-color: #e74c3c;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #e67e22;
+            --secondary-color: #d35400;
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --hover-color: #3a3a3a;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --header-bg: #2d2d2d;
+            --footer-bg: #222;
+            --nav-link-color: #f0f0f0;
+            --toggle-bg: #555;
+            --toggle-slider: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--toggle-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--toggle-slider);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle.active .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #3498db;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 300px;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+        }
+
+        .tabs-container {
+            margin-bottom: 3rem;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .concept-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .concept-header {
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-content {
+            padding: 1.5rem;
+        }
+
+        .concept-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-description {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .learn-more {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .learn-more:hover {
+            color: var(--secondary-color);
+        }
+
+        .interactive-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .quiz-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 0.8rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(230, 126, 34, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--accent-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid #2ecc71;
+        }
+
+        .quiz-feedback.incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .quiz-button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-image {
+            height: 150px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .resource-content {
+            padding: 1.5rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-description {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .experiment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .experiment-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .experiment-image {
+            height: 180px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .experiment-content {
+            padding: 1.5rem;
+        }
+
+        .experiment-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .experiment-description {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .experiment-steps {
+            margin-top: 1rem;
+        }
+
+        .experiment-steps h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-steps ol {
+            padding-left: 1.5rem;
+        }
+
+        .experiment-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        .method-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .method-model {
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .method-step {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .method-step:hover {
+            transform: scale(1.05);
+        }
+
+        .method-arrow {
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background-color: var(--text-color);
+        }
+
+        .method-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid var(--text-color);
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .step-1 { top: 20px; left: 50px; }
+        .step-2 { top: 20px; left: 200px; }
+        .step-3 { top: 20px; left: 350px; }
+        .step-4 { top: 20px; left: 500px; }
+
+        .arrow-1 { top: 80px; left: 170px; }
+        .arrow-2 { top: 80px; left: 320px; }
+        .arrow-3 { top: 80px; left: 470px; }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-button {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .control-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .hypothesis-container {
+            background-color: var(--hover-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hypothesis-model {
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hypothesis-input {
+            width: 80%;
+            padding: 1rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .hypothesis-result {
+            width: 80%;
+            padding: 1rem;
+            background-color: var(--hover-color);
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .hypothesis-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .experiment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <span>EduLearn</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="Physical-Education.html">Physical Education</a></li>
+                <li><a href="Social-Science.html">Social Science</a></li>
+                <li><a href="Science.html">Science</a></li>
+                <li><a href="Mathematics.html">Mathematics</a></li>
+                <li><a href="malayalam.html">Malayalam</a></li>
+                <li><a href="English.html">English</a></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <div class="theme-toggle-slider"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Scientific Method</h1>
+                <p class="hero-description">The scientific method is a systematic approach to research that involves making observations, forming hypotheses, conducting experiments, and drawing conclusions. It is the foundation of modern scientific inquiry and helps ensure that scientific knowledge is reliable and valid.</p>
+                <a href="Science.html" class="control-button">Back to Science</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-microscope"></i>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="concepts">Key Concepts</button>
+                <button class="tab-button" data-tab="method">Scientific Method Steps</button>
+                <button class="tab-button" data-tab="hypothesis">Hypothesis Testing</button>
+                <button class="tab-button" data-tab="experiments">Experiments</button>
+                <button class="tab-button" data-tab="quiz">Quiz</button>
+                <button class="tab-button" data-tab="resources">Resources</button>
+            </div>
+
+            <div class="tab-content active" id="concepts">
+                <div class="concept-cards">
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-search"></i>
+                            <h3 class="concept-title">Observation</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">The first step in the scientific method is making observations about the natural world. These observations can be qualitative or quantitative.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3 class="concept-title">Hypothesis</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">A hypothesis is a proposed explanation for a phenomenon. It must be testable and falsifiable through experimentation.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-flask"></i>
+                            <h3 class="concept-title">Experimentation</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Experiments are designed to test hypotheses. They involve manipulating variables to observe the effects and collect data.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3 class="concept-title">Data Analysis</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Data analysis involves organizing, interpreting, and drawing conclusions from experimental results using statistical methods.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-conclusion"></i>
+                            <h3 class="concept-title">Conclusion</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">The conclusion is the final step where the results are interpreted to determine whether the hypothesis was supported or rejected.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">
+                            <i class="fas fa-sync-alt"></i>
+                            <h3 class="concept-title">Replication</h3>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description">Replication involves repeating experiments to verify results and ensure reliability of scientific findings.</p>
+                            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="method">
+                <h2 class="section-title">Interactive Scientific Method Steps</h2>
+                <div class="method-container">
+                    <div class="method-model">
+                        <div class="method-step step-1">Observe</div>
+                        <div class="method-step step-2">Question</div>
+                        <div class="method-step step-3">Hypothesize</div>
+                        <div class="method-step step-4">Experiment</div>
+                        <div class="method-arrow arrow-1"></div>
+                        <div class="method-arrow arrow-2"></div>
+                        <div class="method-arrow arrow-3"></div>
+                    </div>
+                    <div class="controls">
+                        <button class="control-button">Show Details</button>
+                        <button class="control-button">Real Example</button>
+                        <button class="control-button">Common Mistakes</button>
+                    </div>
+                    <p>The scientific method is a systematic approach to research that involves making observations, forming questions, developing hypotheses, conducting experiments, analyzing data, and drawing conclusions.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="hypothesis">
+                <h2 class="section-title">Hypothesis Testing</h2>
+                <div class="hypothesis-container">
+                    <div class="hypothesis-model">
+                        <h3 style="margin-bottom: 1rem;">Formulate a Testable Hypothesis</h3>
+                        <input type="text" class="hypothesis-input" placeholder="Enter your hypothesis here...">
+                        <div class="hypothesis-result" id="hypothesis-result">
+                            Your hypothesis will appear here
+                        </div>
+                        <div class="hypothesis-controls">
+                            <button class="control-button" id="test-hypothesis">Test Hypothesis</button>
+                            <button class="control-button" id="clear-hypothesis">Clear</button>
+                        </div>
+                    </div>
+                    <p>A good hypothesis is a specific, testable statement about what you expect to happen in your experiment. It should be based on prior knowledge and observations.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="experiments">
+                <h2 class="section-title">Scientific Method Experiments You Can Try</h2>
+                <div class="experiment-container">
+                    <div class="experiment-card">
+                        <div class="experiment-image">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="experiment-content">
+                            <h3 class="experiment-title">Plant Growth Experiment</h3>
+                            <p class="experiment-description">Test how different conditions affect plant growth using the scientific method.</p>
+                            <div class="experiment-steps">
+                                <h4>Steps:</h4>
+                                <ol>
+                                    <li>Make observations about plants in different environments</li>
+                                    <li>Form a hypothesis about what affects plant growth</li>
+                                    <li>Design an experiment with control and experimental groups</li>
+                                    <li>Collect data on plant growth over time</li>
+                                    <li>Analyze results and draw conclusions</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="experiment-card">
+                        <div class="experiment-image">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <div class="experiment-content">
+                            <h3 class="experiment-title">Insulation Experiment</h3>
+                            <p class="experiment-description">Test which materials are best at insulating heat using the scientific method.</p>
+                            <div class="experiment-steps">
+                                <h4>Steps:</h4>
+                                <ol>
+                                    <li>Observe how different materials feel in hot and cold environments</li>
+                                    <li>Form a hypothesis about which material will insulate best</li>
+                                    <li>Design an experiment to test insulation properties</li>
+                                    <li>Collect temperature data over time</li>
+                                    <li>Analyze results and draw conclusions</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="quiz">
+                <h2 class="section-title">Test Your Scientific Method Knowledge</h2>
+                <div class="quiz-container">
+                    <div class="quiz-question">What is the first step in the scientific method?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-answer="true">Observation</div>
+                        <div class="quiz-option" data-answer="false">Hypothesis</div>
+                        <div class="quiz-option" data-answer="false">Experimentation</div>
+                        <div class="quiz-option" data-answer="false">Conclusion</div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback1">
+                        <p>Correct! The first step in the scientific method is making observations about the natural world.</p>
+                    </div>
+                    <button class="quiz-button" id="check1">Check Answer</button>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">What is a key characteristic of a scientific hypothesis?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-answer="false">It must be proven true</div>
+                        <div class="quiz-option" data-answer="true">It must be testable and falsifiable</div>
+                        <div class="quiz-option" data-answer="false">It must be complex</div>
+                        <div class="quiz-option" data-answer="false">It must match existing theories</div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback2">
+                        <p>Correct! A scientific hypothesis must be testable through experimentation and falsifiable if the results contradict it.</p>
+                    </div>
+                    <button class="quiz-button" id="check2">Check Answer</button>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Why is replication important in science?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-answer="false">To make experiments faster</div>
+                        <div class="quiz-option" data-answer="false">To prove that scientists are always right</div>
+                        <div class="quiz-option" data-answer="true">To verify results and ensure reliability</div>
+                        <div class="quiz-option" data-answer="false">To create new hypotheses</div>
+                    </div>
+                    <div class="quiz-feedback" id="feedback3">
+                        <p>Correct! Replication helps verify that scientific findings are reliable and not due to chance or error.</p>
+                    </div>
+                    <button class="quiz-button" id="check3">Check Answer</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="resources">
+                <h2 class="section-title">Additional Learning Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Scientific Method Guide</h3>
+                            <p class="resource-description">A comprehensive guide to applying the scientific method in research.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Famous Experiments</h3>
+                            <p class="resource-description">Video demonstrations of landmark scientific experiments.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Data Analysis Tools</h3>
+                            <p class="resource-description">Interactive tools for analyzing experimental data.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-image">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">Virtual Lab</h3>
+                            <p class="resource-description">Conduct experiments and practice the scientific method online.</p>
+                            <a href="#" class="resource-link">View Resource <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button state based on current theme
+        if (currentTheme === 'dark') {
+            themeToggle.classList.add('active');
+        }
+        
+        // Toggle theme when the button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button state
+            themeToggle.classList.toggle('active');
+        });
+        
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Hypothesis testing
+        const testHypothesisButton = document.getElementById('test-hypothesis');
+        const clearHypothesisButton = document.getElementById('clear-hypothesis');
+        const hypothesisInput = document.querySelector('.hypothesis-input');
+        const hypothesisResult = document.getElementById('hypothesis-result');
+        
+        testHypothesisButton.addEventListener('click', () => {
+            const hypothesis = hypothesisInput.value.trim();
+            
+            if (!hypothesis) {
+                hypothesisResult.textContent = 'Please enter a hypothesis first.';
+                hypothesisResult.style.backgroundColor = 'rgba(231, 76, 60, 0.1)';
+                return;
+            }
+            
+            // Check if hypothesis is testable
+            const testableWords = ['if', 'then', 'because', 'cause', 'effect', 'increase', 'decrease', 'more', 'less'];
+            const isTestable = testableWords.some(word => hypothesis.toLowerCase().includes(word));
+            
+            if (isTestable) {
+                hypothesisResult.textContent = 'This hypothesis appears to be testable!';
+                hypothesisResult.style.backgroundColor = 'rgba(46, 204, 113, 0.1)';
+            } else {
+                hypothesisResult.textContent = 'This hypothesis may not be easily testable. Try including words like "if", "then", or "because".';
+                hypothesisResult.style.backgroundColor = 'rgba(231, 76, 60, 0.1)';
+            }
+        });
+        
+        clearHypothesisButton.addEventListener('click', () => {
+            hypothesisInput.value = '';
+            hypothesisResult.textContent = 'Your hypothesis will appear here';
+            hypothesisResult.style.backgroundColor = 'var(--hover-color)';
+        });
+        
+        // Quiz functionality
+        const checkButtons = document.querySelectorAll('.quiz-button');
+        
+        checkButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const buttonId = button.id;
+                const quizNumber = buttonId.replace('check', '');
+                const options = document.querySelectorAll(`#check${quizNumber}`).previousElementSibling.querySelectorAll('.quiz-option');
+                const feedback = document.getElementById(`feedback${quizNumber}`);
+                
+                let selectedOption = null;
+                let correctAnswer = false;
+                
+                options.forEach(option => {
+                    if (option.classList.contains('selected')) {
+                        selectedOption = option;
+                        if (option.getAttribute('data-answer') === 'true') {
+                            correctAnswer = true;
+                            option.classList.add('correct');
+                        } else {
+                            option.classList.add('incorrect');
+                        }
+                    }
+                    
+                    // Show correct answer if wrong answer selected
+                    if (option.getAttribute('data-answer') === 'true' && !correctAnswer) {
+                        option.classList.add('correct');
+                    }
+                });
+                
+                if (selectedOption) {
+                    feedback.classList.add('show');
+                    if (correctAnswer) {
+                        feedback.classList.add('correct');
+                        feedback.classList.remove('incorrect');
+                        feedback.innerHTML = '<p>Correct! ' + feedback.querySelector('p').textContent.split('!')[1] + '</p>';
+                    } else {
+                        feedback.classList.add('incorrect');
+                        feedback.classList.remove('correct');
+                        feedback.innerHTML = '<p>Incorrect. ' + feedback.querySelector('p').textContent.split('!')[1] + '</p>';
+                    }
+                    
+                    // Disable options after answering
+                    options.forEach(option => {
+                        option.style.pointerEvents = 'none';
+                    });
+                    
+                    // Change button text
+                    button.textContent = 'Next Question';
+                    button.disabled = true;
+                } else {
+                    alert('Please select an answer first.');
+                }
+            });
+        });
+        
+        // Option selection
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from siblings
+                const siblings = option.parentElement.querySelectorAll('.quiz-option');
+                siblings.forEach(sibling => sibling.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>
